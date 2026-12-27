@@ -1,0 +1,43 @@
+const dayLength = 86400000
+export async function ballot(db, voter, body, now = Date.now()) {
+  const day = Math.floor(now / dayLength)
+  await db.prepare('CREATE TABLE IF NOT EXISTS votes(day INTEGER,voter TEXT,person INTEGER,PRIMARY KEY(day,voter))').run()
+  // Earlier rounds are immutable. Break ties by first vote received.
+  const past = await db.prepare(`SELECT day, person, count(*) AS votes FROM votes WHERE day < ?
+    GROUP BY day, person ORDER BY day, votes DESC, min(rowid)`).bind(day).all()
+  const active = Array.from({length:24},(_,i)=>i)
+  const history = []
+  for(const row of past.results){
+    if(history.at(-1)?.day===row.day) continue
+    active.splice(active.indexOf(row.person),1)
+    history.push(row)
+  }
+  if(body){
+    if(body.day!==day || !active.includes(body.person) || active.length<2) return {error:'closed'}
+    await db.prepare('INSERT OR IGNORE INTO votes VALUES(?,?,?)').bind(day,voter,body.person).run()
+  }
+  const {results} = await db.prepare('SELECT person,count(*) AS votes FROM votes WHERE day=? GROUP BY person ORDER BY votes DESC,min(rowid)').bind(day).all()
+  const mine = await db.prepare('SELECT person FROM votes WHERE day=? AND voter=?').bind(day,voter).first()
+  return {day,now,active,history,mine:mine?.person??null,total:results.reduce((n,r)=>n+r.votes,0),results:mine?results:[]}
+}
+export default {async fetch(req,env){
+  const path=new URL(req.url).pathname
+  if(path==='/api'){
+    if(!['GET','POST'].includes(req.method))return new Response(null,{status:405})
+    let body
+    if(req.method==='POST'){
+      if(req.headers.get('content-type')!=='application/json')return new Response(null,{status:415})
+      try {body=await req.json()} catch {return new Response(null,{status:400})}
+    }
+    let id=req.headers.get('cookie')?.match(/(?:^|; *)lp=([0-9a-f-]{36})(?:;|$)/)?.[1]
+    const headers={'cache-control':'private, no-store'}
+    if(!id){
+      if(body)return Response.json({error:'cookies'},{status:403})
+      id=crypto.randomUUID()
+      headers['set-cookie']='lp='+id+'; HttpOnly; Path=/; SameSite=Lax; Max-Age=31536000'+(req.url.startsWith('https')?'; Secure':'')
+    }
+    const state=await ballot(env.DB,id,body)
+    return Response.json(state,{headers,status:state.error?409:200})
+  }
+  return new Response(path==='/'?PAGE:'Not found',{status:path==='/'?200:404,headers:{'content-type':'text/html; charset=utf-8'}})
+}}

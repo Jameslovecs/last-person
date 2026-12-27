@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Person — Daily vote</title>
+<meta name="description" content="24 familiar faces. Vote one out each day until just one remains.">
+<link rel="icon" href="@0.png">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--lime:#b0fa55;--dim:#aaaab9;--line:#30313d}
+body{margin:0;background:#0d0e16;color:#fafaff;font:15px Arial,'Noto Sans CJK SC',sans-serif}
+button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{border:0;background:none;padding:0}
+button:hover,button:focus-visible{color:var(--lime)}
+header,nav,.row,.tools,.stats,.stats span,.brand,.share,.search,.controls{display:flex;align-items:center}
+header,main{width:min(1130px,92%);margin:auto}
+header{height:70px;justify-content:space-between}
+nav{gap:32px;height:100%;color:var(--dim);font-weight:600;font-size:14px}
+nav button{height:100%;border-bottom:2px solid transparent;padding-top:2px}
+nav .on{border-color:var(--lime);color:var(--lime)}
+.brand{font-size:21px;font-weight:800;letter-spacing:-.8px;gap:10px}
+.tools,.controls{gap:14px;font-size:14px}
+svg{width:18px;height:18px;vertical-align:middle}
+.brand svg{width:33px;height:33px;color:var(--lime)}
+.share,.search,select,.square{gap:8px;border:1px solid var(--line);background:#181923;border-radius:8px;height:39px;padding:0 14px}
+.share{font-weight:bold}
+.hero{text-align:center;background:url(@sky.png) center bottom/100% 100% no-repeat;image-rendering:pixelated;padding:57px 0 65px;border-top:1px solid #20202c}
+h1{margin:0}h1 img{display:block;width:min(590px,75%);margin:auto}
+.hero p{font-size:18px;margin:21px 12px 29px;color:#e4e4ef}
+.stats{justify-content:center;gap:23px;font-weight:600}
+.stats span{gap:9px}
+.stats span+span{border-left:1px solid #505063;padding-left:23px}
+.stats svg{color:var(--lime);width:21px;height:21px}
+#clock{font:bold 18px monospace;color:var(--lime)}
+.row{justify-content:space-between;gap:12px;margin:22px 0}
+h2{font-size:24px;letter-spacing:-.7px;margin:0}
+.search{width:208px;color:var(--dim)}
+input{width:100%;background:none;border:0;outline:0;color:white;min-width:0}
+.search:focus-within{border-color:var(--lime)}
+.controls{gap:10px}
+.square{padding:0;width:40px}
+#grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px 16px}
+.card{border-radius:12px;overflow:hidden;background:#1a1b26;box-shadow:0 0 0 1px #ffffff12;transition:transform .15s;position:relative}
+.card:hover,.card.selected{box-shadow:0 0 0 2px var(--lime);transform:translateY(-3px)}
+.face{width:100%;display:block;image-rendering:pixelated}
+.card strong{display:block;font-size:16px;margin:14px 0 5px;letter-spacing:-.3px}
+small{display:block;color:var(--dim);font-size:13px;margin-bottom:15px}
+.count{position:absolute;right:7px;top:7px;background:#11121ce6;padding:5px 8px;border-radius:6px;font-weight:bold}
+dialog{width:min(390px,91%);border:1px solid #444453;border-radius:16px;background:#191a25;color:white;text-align:center;padding:30px}
+dialog::backdrop{background:#040510cc}
+dialog img{width:126px!important;margin:0 auto 22px;border-radius:12px}
+dialog p,#msg{line-height:1.6;color:#c4c4d2}
+dialog button{padding:12px 20px;border-radius:8px;font-weight:bold}
+.primary,.primary:hover{background:var(--lime);color:#13151c}
+#msg{margin:18px 0;text-align:center}
+#msg:empty{margin:0}
+footer{margin:40px 0;text-align:center;color:var(--dim);font-size:13px}
+@media(max-width:1000px){#grid{grid-template-columns:repeat(4,1fr)}.hero{background-size:cover}nav{gap:18px}}
+@media(max-width:760px){header{height:auto;flex-wrap:wrap;padding-top:12px}nav{order:3;width:100%;height:48px;justify-content:center;gap:30px}.brand{font-size:18px}.hero{padding:39px 0 45px;background-size:145% 100%}.hero p{font-size:15px;line-height:1.5;margin:15px auto 20px;width:85%}.stats{gap:10px;font-size:13px}.stats span+span{padding-left:10px}.stats span{gap:5px}.stats svg{width:16px}#clock{font-size:15px}.row{flex-wrap:wrap;margin:15px 0}.controls{width:100%;gap:7px}.search{flex:1;min-width:0;padding:0 8px}select{padding:0 6px}h2{font-size:21px}#grid{grid-template-columns:repeat(3,1fr);gap:13px}.card strong{font-size:14px}.share{padding:0 10px}#language svg{display:none}}
+@media(max-width:540px){#grid{grid-template-columns:repeat(2,1fr)}.hero{background-size:138% 100%}.tools{gap:9px}.brand{gap:5px}}
+</style>
+<header>
+<button class="brand" id="home"><svg viewBox="0 0 13 13" fill="currentColor"><path d="M4 1h5v1h1v5H9v1H4V7H3V2h1zm-2 8h9v1h1v3H1v-3h1z"/><path fill="#101019" d="M5 4h1v2H5zm3 0h1v2H8z"/></svg>Last Person</button>
+<nav><button id="play" class="on"></button><button id="historyTab"></button><button id="rules"></button></nav>
+<div class="tools"><button id="language"></button><button class="share" id="share"></button></div>
+</header>
+<section class="hero">
+<h1><img alt="LAST PERSON" src="@title.png"></h1>
+<p id="tag"></p>
+<div class="stats"><span id="round"></span><span id="left"></span><span><svg viewBox="0 0 16 16" fill="currentColor"><path d="M2 0h12v2H2zm0 14h12v2H2zM3 2h2v3h1v1h1v1h2V6h1V5h1V2h2v4h-1v1h-1v2h1v1h1v4h-2v-3h-1v-1H9V9H7v1H6v1H5v3H3v-4h1V9h1V7H4V6H3zm3 2h4v1H6zm1 8h2v1H7z"/></svg><b id="clock">--:--:--</b></span></div>
+</section>
+<main>
+<div class="row"><h2 id="title"></h2><div class="controls" id="filters">
+<label class="search"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="query"></label>
+<select id="category"></select>
+<button id="shuffle" class="square"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2 5h4c5 0 7 14 12 14h4m-4-4 4 4-4 4M2 19h4q2 0 4-4m4-6q2-4 4-4h4m-4-4 4 4-4 4"/></svg></button>
+</div></div>
+<div id="msg" role="status"></div><div id="grid"></div><footer></footer>
+</main><dialog></dialog>
+<script>
+const people=[
+['Albert Einstein','爱因斯坦','Physicist','物理学家',1],
+['Steve Jobs','乔布斯','Entrepreneur','企业家',2],
+['Lionel Messi','梅西','Footballer','足球运动员',3],
+['Taylor Swift','泰勒·斯威夫特','Singer','歌手',4],
+['Elon Musk','马斯克','Entrepreneur','企业家',2],
+['LeBron James','詹姆斯','Basketball player','篮球运动员',3],
+['Jackie Chan','成龙','Actor','演员',5],
+['Van Gogh','梵高','Painter','画家',6],
+['Serena Williams','小威廉姆斯','Tennis player','网球运动员',3],
+['Keanu Reeves','基努·里维斯','Actor','演员',5],
+['Cristiano Ronaldo','C 罗','Footballer','足球运动员',3],
+['Michael Jackson','迈克尔·杰克逊','Singer','歌手',4],
+['Jimi Hendrix','吉米·亨德里克斯','Guitarist','吉他手',4],
+['Bill Gates','比尔·盖茨','Entrepreneur','企业家',2],
+['Frida Kahlo','弗里达·卡罗','Painter','画家',6],
+['Nikola Tesla','特斯拉','Inventor','发明家',1],
+['Michael Jordan','乔丹','Basketball player','篮球运动员',3],
+['Adele','阿黛尔','Singer','歌手',4],
+['Isaac Newton','牛顿','Physicist','物理学家',1],
+['Mark Zuckerberg','扎克伯格','Entrepreneur','企业家',2],
+['Charlie Chaplin','卓别林','Actor','演员',5],
+['Marie Curie','居里夫人','Physicist','物理学家',1],
+['Simone Biles','拜尔斯','Gymnast','体操运动员',3],
+['Leonardo da Vinci','达·芬奇','Artist','艺术家',6]]
+const faces=['@0.png', '@1.png', '@2.png', '@3.png', '@4.png', '@5.png', '@6.png', '@7.png', '@8.png', '@9.png', '@10.png', '@11.png', '@12.png', '@13.png', '@14.png', '@15.png', '@16.png', '@17.png', '@18.png', '@19.png', '@20.png', '@21.png', '@22.png', '@23.png']
+const $=s=>document.querySelector(s),id=s=>$('#'+s),dlg=$('dialog')
+let zh=+(localStorage.lang==='zh'),state,archive=false,order=people.map((_,i)=>i),offset=0,busy=false
+const t=(en,cn)=>zh?cn:en,nameOf=i=>people[i][zh],face=i=>'<img alt="" class="face" src="'+faces[i]+'">'
+const icon=d=>'<svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">'+d+'</svg>'
+function labels(){
+ document.documentElement.lang=t('en','zh-CN')
+ id('play').textContent=t('Vote','投票')
+ id('historyTab').textContent=t('History','历史')
+ id('rules').textContent=t('How to play','玩法')
+ id('language').innerHTML=icon('<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>')+t(' 中文',' EN')
+ id('share').innerHTML=icon('<circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M9 11l6-5M9 13l6 5"/>')+t('Share','分享')
+ id('tag').textContent=t('Vote one person out every day. Who will be the last one standing?','每天投票淘汰一人，谁能留到最后？')
+ id('query').placeholder=t('Search people…','搜索人物…')
+ id('shuffle').title=t('Shuffle','打乱顺序')
+ const cat=id('category'),old=cat.value
+ cat.innerHTML=t(['All categories','Science','Tech','Sports','Music','Film','Art'],['全部领域','科学','科技','体育','音乐','电影','艺术']).map((c,i)=>'<option value="'+i+'">'+c+'</option>').join('')
+ cat.value=old||0
+ cat.setAttribute('aria-label',t('Category','领域'))
+ $('footer').textContent=t('Voting closes daily at 00:00 UTC','每天北京时间 08:00 结算')
+ if(state)render()
+}
+function render(){
+ const {history,active,mine,total,results}=state,n=history.length+1,done=active.length===1
+ id('round').innerHTML=icon('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M7 2v6m10-6v6M7 14h3m3 0h3"/>')+t('Day '+n,'第 '+n+' 轮')
+ id('left').innerHTML=icon('<circle cx="9" cy="7" r="4"/><path d="M2 21v-3q0-5 7-5t7 5v3M16 4q7 3 0 7m2 3q4 1 4 6"/>')+active.length+t(' left',' 人剩余')
+ id('title').textContent=archive?t('Elimination history','淘汰记录'):done?t('Last person standing','最终胜者'):mine===null?t('Who’s out today?','今天淘汰谁？'):t('Today’s results','今日实时票数')
+ id('filters').style.display=archive||done?'none':''
+ id('play').classList.toggle('on',!archive)
+ id('historyTab').classList.toggle('on',archive)
+ const q=id('query').value.toLowerCase().trim(),cat=+id('category').value
+ const count=i=>results.find(r=>r.person===i)?.votes||0
+ let ids=archive?history.map(r=>r.person).reverse():done?active:order.filter(i=>active.includes(i)&&(!cat||cat===people[i][4])&&people[i].slice(0,4).join(' ').toLowerCase().includes(q))
+ if(!archive&&mine!==null)ids.sort((a,b)=>count(b)-count(a))
+ id('msg').textContent=!ids.length?(archive?t('No eliminations yet. Check back after the first vote closes.','还没有人出局，第一轮结束后再来看看。'):t('No matches. Try a different name or category.','未找到相关人物，请更换关键词或领域。')):!archive&&mine!==null?t('You voted out ','你投给了 ')+nameOf(mine)+' · '+total+t(' total votes',' 票合计'):''
+ id('grid').innerHTML=ids.map(i=>{
+ const h=history.find(r=>r.person===i)
+ return '<button data-id="'+i+'" class="card '+(i===mine?'selected':'')+'">'+face(i)+(archive||mine!==null?'<span class="count">'+(archive?'#'+(history.indexOf(h)+1):count(i))+'</span>':'')+'<strong>'+nameOf(i)+'</strong><small>'+(archive?new Date(h.day*86400000).toISOString().slice(0,10):people[i][2+zh])+'</small></button>'
+ }).join('')
+ tick()
+}
+function modal(title,info,i,confirm){
+ dlg.innerHTML=(i!=null?face(i):'')+'<h2>'+title+'</h2><p>'+info+'</p><button id="close">'+(confirm?t('Cancel','取消'):t('Close','关闭'))+'</button>'+(confirm?'<button class="primary">'+t('Confirm vote','确认投票')+'</button>':'')
+ id('close').onclick=()=>dlg.close()
+ if(confirm)$('.primary').onclick=confirm
+ dlg.showModal()
+}
+id('grid').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return
+ const i=+b.dataset.id,h=state.history.find(r=>r.person===i)
+ if(h||state.mine!==null||state.active.length===1){
+ const votes=h?h.votes:state.results.find(r=>r.person===i)?.votes||0
+ modal(nameOf(i),people[i][2+zh]+' · '+(!h&&state.active.length===1?t('Winner','冠军'):votes+t(votes===1?' vote':' votes',' 票')),i);return
+ }
+ const day=state.day
+ modal(t('Vote out '+nameOf(i)+'?','投票淘汰'+nameOf(i)+'？'),t('You have one vote today. Once confirmed, it can’t be changed.','今天只有一票，确认后无法修改。'),i,()=>load({person:i,day}))
+}
+async function load(body){
+ if(busy)return
+ busy=true
+ try{
+ const r=await fetch('/api',body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}:{})
+ if(r.status===409){dlg.close();busy=false;return load()}
+ if(!r.ok)throw Error()
+ const data=await r.json()
+ if(body||state&&state.day!==data.day)dlg.close()
+ state=data;offset=data.now-Date.now()
+ if(body){id('query').value='';id('category').value=0}
+ render()
+ }catch{if(body)dlg.close();id('msg').textContent=t('Could not connect. Enable cookies and refresh to retry.','连接失败，请允许 Cookie 并刷新重试。')}
+ finally{busy=false}
+}
+function tick(){
+ if(!state)return
+ const left=Math.ceil(((state.day+1)*86400000-Date.now()-offset)/1000)
+ id('clock').textContent=state.active.length===1?t('Final','已结束'):new Date(Math.max(0,left)*1000).toISOString().slice(11,19)
+ if(left<=0&&!busy)load()
+}
+id('rules').onclick=()=>modal(t('How to play','玩法说明'),t('Pick one person to vote out each day. Confirm to see the live tally. Each browser gets one vote.<br><br>At midnight UTC, the person with the most votes leaves. Ties go to whoever received a vote first. Days without votes are skipped.<br><br>The last person left wins.','每天选一人淘汰，确认后查看实时票数。每个浏览器每天一票。<br><br>北京时间早上 8 点结算，最高票者出局。同票时先收到第一票的人出局。无人投票则跳过。<br><br>最后留下的人获胜。'))
+id('language').onclick=()=>{zh=1-zh;localStorage.lang=t('en','zh');labels()}
+id('share').onclick=async()=>{try{await navigator.clipboard.writeText(location.origin);id('share').textContent=t('Copied!','已复制');setTimeout(labels,1600)}catch{modal(t('Share this link','分享链接'),location.origin)}}
+id('play').onclick=id('home').onclick=()=>{archive=false;id('query').value='';id('category').value=0;if(state)render();load()}
+id('historyTab').onclick=()=>{archive=true;if(state)render()}
+id('query').oninput=id('category').onchange=()=>state&&render()
+id('shuffle').onclick=()=>{for(let i=23;i;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}if(state)render()}
+labels();load();setInterval(tick,1000);setInterval(()=>{if(!document.hidden&&!dlg.open&&state?.mine!=null)load()},30000)
+</script></html>
