@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Last Person — Daily vote</title>
-<meta name="description" content="Discover 60 public figures from 36 countries. Vote one out each day until just one remains.">
-<link rel="icon" href="@0.png">
+<meta name="description" content="Discover 60 living public figures from 36 countries. Vote one out each day until just one remains.">
+<link rel="icon" href="@2.png">
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--lime:#b0fa55;--dim:#aaaab9;--line:#30313d}
@@ -106,10 +106,10 @@ dialog button{padding:12px 14px}
 <div id="msg" role="status"></div><div id="grid"></div><footer></footer>
 </main><dialog></dialog>
 <script>
-const people=/*ROSTER*/, credits=/*CREDITS*/
-const featured=[24,3,27,2,32,0,29,51,28,48,25,6,35,49,31,8,33,26,34,47,4,39,53,58]
+const roster=/*ROSTER*/, people=Object.fromEntries(roster.map(p=>[p.id,p])), credits=/*CREDITS*/
+const featured=[71,3,27,2,32,60,29,51,28,48,25,6,35,49,31,8,72,26,34,47,4,76,53,58]
 const $=s=>document.querySelector(s),id=s=>$('#'+s),dlg=$('dialog')
-let zh=+(localStorage.lang==='zh'),state,archive=false,order=featured.concat(people.map(p=>p.id).filter(i=>!featured.includes(i))),offset=0,busy=false
+let zh=+(localStorage.lang==='zh'),state,archive=false,order=featured.concat(roster.map(p=>p.id).filter(i=>!featured.includes(i))),offset=0,busy=false
 const t=(en,cn)=>zh?cn:en,nameOf=i=>people[i].name[zh]
 const face=i=>'<img alt="" loading="lazy" class="face" style="--focus:'+(credits[i].focus??25)+'%" src="/portrait/'+i+'.webp">'
 const regions=['en','zh-CN'].map(lang=>new Intl.DisplayNames([lang],{type:'region'}))
@@ -117,7 +117,7 @@ const region=(code,lang=zh)=>regions[lang].of(code)
 const flag=code=>String.fromCodePoint(...Array.from(code,c=>127397+c.charCodeAt(0)))
 const countryLabel=i=>'<span class="origin"><b aria-hidden="true">'+flag(people[i].country)+'</b>'+region(people[i].country)+'</span>'
 const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
-const searchText=people.map(p=>normalize([...p.name,...p.role,p.country,region(p.country,0),region(p.country,1),p.wiki.replaceAll('_',' '),p.id===4?'USA 美国':p.country==='US'?'USA':p.country==='GB'?'UK':''].join(' ')))
+const searchText=Object.fromEntries(roster.map(p=>[p.id,normalize([...p.name,...p.role,p.country,region(p.country,0),region(p.country,1),p.wiki.replaceAll('_',' '),p.id===4?'USA 美国':p.country==='US'?'USA':p.country==='GB'?'UK':''].join(' '))]))
 const icon=d=>'<svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">'+d+'</svg>'
 function labels(){
  document.documentElement.lang=t('en','zh-CN')
@@ -126,17 +126,17 @@ function labels(){
  id('rules').textContent=t('How to play','玩法')
  id('language').innerHTML=icon('<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>')+t(' 中文',' EN')
  id('share').innerHTML=icon('<circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M9 11l6-5M9 13l6 5"/>')+t('Share','分享')
- id('tag').textContent=t('60 people from 36 countries. Vote one out each day.','来自 36 个国家的 60 位人物，每天投票淘汰一人。')
+ id('tag').textContent=t('60 living public figures from 36 countries. Vote one out each day.','来自 36 个国家的 60 位在世公众人物，每天投票淘汰一人。')
  id('query').setAttribute('aria-label',t('Search by name or country','搜索人物或国家'))
  id('query').placeholder=t('Name or country…','姓名或国家…')
  id('shuffle').title=t('Shuffle','打乱顺序')
  const countries=id('country'),selected=countries.value
  countries.setAttribute('aria-label',t('Country','国家'))
- const codes=[...new Set(people.map(p=>p.country))].sort((a,b)=>region(a).localeCompare(region(b),zh?'zh':'en'))
+ const codes=[...new Set(roster.map(p=>p.country))].sort((a,b)=>region(a).localeCompare(region(b),zh?'zh':'en'))
  countries.replaceChildren(new Option(t('All countries','全部国家'),''),...codes.map(code=>new Option(region(code),code)))
  countries.value=selected
  const cat=id('category'),old=cat.value
- cat.innerHTML=t(['All categories','Science','Tech','Sports','Music','Film','Art','Politics','Activism'],['全部领域','科学','科技','体育','音乐','电影','艺术','政治','社会行动']).map((c,i)=>'<option value="'+i+'">'+c+'</option>').join('')
+ cat.innerHTML=t(['All categories','Science','Tech','Sports','Music','Film','Art','Politics','Activism'],['全部领域','科学','科技','体育','音乐','电影','艺术','政治','社会行动']).map((c,i)=>!i||roster.some(p=>p.category===i)?'<option value="'+i+'">'+c+'</option>':'').join('')
  cat.value=old||0
  cat.setAttribute('aria-label',t('Category','领域'))
  $('footer').textContent=t('Voting closes daily at 00:00 UTC','每天北京时间 08:00 结算')
@@ -207,7 +207,12 @@ function showPerson(i){
 }
 function openSharedProfile(){
  const match=location.hash.match(/^#person-(\d+)$/)
- if(!match||!people[+match[1]]||!state)return
+ if(!match||!state)return
+ if(!people[+match[1]]){
+  history.replaceState(null,'',location.pathname+location.search)
+  modal(t('Profile unavailable','人物页面不可用'),t('This person is not on the current ballot.','本轮无法选择此人。'))
+  return
+ }
  if(dlg.open)dlg.close()
  showPerson(+match[1])
  history.replaceState(null,'',location.pathname+location.search)

@@ -1,387 +1,388 @@
-[
-  {
-    "author": "Oren Jack Turner",
-    "license": "Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Albert_Einstein_Head_cleaned.jpg",
-    "licenseURL": null
-  },
-  {
-    "author": "Matthew Yohe at English Wikipedia",
-    "license": "CC BY-SA 3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Steve_Jobs_Headshot_2010_%28cropped_6%29.jpg",
-    "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/"
-  },
-  {
+{
+  "2": {
     "author": "Bryan Berlin",
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg",
     "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
     "focus": 5
   },
-  {
+  "3": {
     "author": "iHeartRadioCA",
     "license": "CC BY 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%283%29.png",
     "licenseURL": "https://creativecommons.org/licenses/by/3.0/"
   },
-  {
+  "4": {
     "author": "Gage Skidmore",
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Elon_Musk_-_54820081119_%283x4_cropped%2C_Rule_of_thirds%29.jpg",
     "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/"
   },
-  {
+  "5": {
     "author": "Erik Drost",
     "license": "CC BY 2.0",
     "source": "https://commons.wikimedia.org/wiki/File:LeBron_James_%2851959977144%29_%28cropped2%29.jpg",
     "licenseURL": "https://creativecommons.org/licenses/by/2.0/",
     "focus": 5
   },
-  {
+  "6": {
     "author": "Segolene Liger",
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Jackie_Chan_%283x4_cropped%29.jpg",
     "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
     "focus": 5
   },
-  {
-    "author": "Vincent van Gogh",
-    "license": "Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Self-Portrait_-_Google_Art_Project_%28454045%29.jpg",
-    "licenseURL": null
-  },
-  {
+  "8": {
     "author": "AndrewHenkelman",
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Serena-Smiling-2020.png",
     "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
     "focus": 5
   },
-  {
+  "9": {
     "author": "Gabriel Hutchinson",
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Keanu_Reeves_at_TIFF_2025_02_%28Cropped%29.jpg",
     "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/"
   },
-  {
+  "10": {
     "author": "Bryan Berlin",
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg",
     "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
     "focus": 5
   },
-  {
-    "author": "Matthew Rolston; Distributed by Epic Records",
-    "license": "Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Michael_Jackson_1983_%283x4_cropped%29_%28contrast%29.jpg",
-    "licenseURL": null,
-    "focus": 5
-  },
-  {
-    "author": "Original photographer unknown",
-    "license": "Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Jimi_Hendrix_%281967%29_%28cropped%29.jpg",
-    "licenseURL": null,
-    "focus": 5
-  },
-  {
+  "13": {
     "author": "Bogdan Hoyaux © European Union, 2026",
     "license": "CC BY 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Bill_Gates_at_the_European_Commission_-_P067383-987995_%28cropped%29_5.jpg",
     "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
     "focus": 5
   },
-  {
-    "author": "Guillermo Kahlo",
-    "license": "Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Frida_Kahlo%2C_by_Guillermo_Kahlo.jpg",
-    "licenseURL": null
-  },
-  {
-    "author": "Napoleon Sarony",
-    "license": "Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Tesla_circa_1890.jpeg",
-    "licenseURL": null
-  },
-  {
+  "16": {
     "author": "DOD photo by D. Myles Cullen",
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Michael_Jordan_in_2014.jpg",
     "licenseURL": null
   },
-  {
+  "17": {
     "author": "Marc E.",
     "license": "CC BY 2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Adele_2016.jpg",
     "licenseURL": "https://creativecommons.org/licenses/by/2.0/"
   },
-  {
-    "author": "Godfrey Kneller",
-    "license": "Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Sir_Isaac_Newton%2C_1689_%28brightened%29.jpg",
-    "licenseURL": null,
-    "focus": 5
-  },
-  {
+  "19": {
     "author": "The White House",
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:P20260929DT-1655_%2855561811540%29_%28cropped_2%29.jpg",
     "licenseURL": null
   },
-  {
-    "author": "Strauss-Peyton Studio",
-    "license": "Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Charlie_Chaplin_portrait_Getty_1739411952.jpg",
-    "licenseURL": null
-  },
-  {
-    "author": "Henri Manuel",
-    "license": "Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Marie_Curie_c._1920s.jpg",
-    "licenseURL": null
-  },
-  {
+  "22": {
     "author": "Ocoudis",
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Simone_Biles_National_Team_2024.jpg",
     "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
     "focus": 5
   },
-  {
-    "author": "Attributed to Francesco Melzi",
-    "license": "Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Francesco_Melzi_-_Portrait_of_Leonardo_%28colour_correction%29.png",
-    "licenseURL": null
-  },
-  {
-    "author": "Kingkongphoto & www.celebrity-photos.com from Laurel",
-    "license": "CC BY-SA 2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Nelson_Mandela_1994.jpg",
-    "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0/"
-  },
-  {
+  "25": {
     "author": "© Raimond Spekking / Wikimedia Commons",
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Angela_Merkel_2019_cropped.jpg",
     "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/"
   },
-  {
+  "26": {
     "author": "Official White House Photo by Pete Souza",
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:President_Barack_Obama.jpg",
     "licenseURL": null,
     "focus": 5
   },
-  {
+  "27": {
     "author": "Simon Dawson / No 10 Downing Street",
     "license": "CC BY 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Prime_Minister_Keir_Starmer_visits_China_%2855066713683%29_%28cropped%2Bangle%29.jpg",
     "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
     "focus": 5
   },
-  {
+  "28": {
     "author": "Prime Minister’s Office, Government of India",
     "license": "GODL-India",
     "source": "https://commons.wikimedia.org/wiki/File:Narendra_Modi_Portrait_2026.jpg",
     "licenseURL": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf"
   },
-  {
+  "29": {
     "author": "Daniel Torok",
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg",
     "licenseURL": null
   },
-  {
+  "30": {
     "author": "Nebojša Tejić / gov.si",
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Emmanuel_Macron_2025_%28cropped%29.jpg",
     "licenseURL": null
   },
-  {
+  "31": {
     "author": "Palácio do Planalto from Brasilia, Brasil",
     "license": "CC BY 2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Foto_oficial_de_Luiz_In%C3%A1cio_Lula_da_Silva_%28mais_estreita%29.jpg",
     "licenseURL": "https://creativecommons.org/licenses/by/2.0/"
   },
-  {
+  "32": {
     "author": "Eneas",
     "license": "CC BY 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Claudia_Sheinbaum_%282025%29_%28cropped%29.jpg",
     "licenseURL": "https://creativecommons.org/licenses/by/4.0/"
   },
-  {
-    "author": "Prime Minister of Japan Official",
-    "license": "CC BY 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Shinz%C5%8D_Abe_20120501.jpg",
-    "licenseURL": "https://creativecommons.org/licenses/by/4.0/"
-  },
-  {
+  "34": {
     "author": "Newzild",
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:New_Zealand_Prime_Minister_Jacinda_Ardern_in_2018.jpg",
     "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/"
   },
-  {
+  "35": {
     "author": "President.gov.ua",
     "license": "CC BY 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Volodymyr_Zelensky_2022_official_portrait_%28cropped%29.jpg",
     "licenseURL": "https://creativecommons.org/licenses/by/4.0/"
   },
-  {
-    "author": "Thatcher Estate, derivative by Begoon",
-    "license": "Copyrighted free use",
-    "source": "https://commons.wikimedia.org/wiki/File:Margaret_Thatcher_stock_portrait_%28cropped%29.jpg",
-    "licenseURL": null,
-    "focus": 5
-  },
-  {
-    "author": "White House Photographic Office. 1974-1977",
-    "license": "Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Prime_Minister_Lee_Kuan_Yew_of_Singapore_Making_a_Toast_at_a_State_Dinner_Held_in_His_Honor%2C_1975.jpg",
-    "licenseURL": null
-  },
-  {
-    "author": "Elliott & Fry",
-    "license": "Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Mahatma-Gandhi%2C_studio%2C_1931.jpg",
-    "licenseURL": null,
-    "focus": 5
-  },
-  {
-    "author": "Hecker / MSC",
-    "license": "CC BY 3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Kofi_Annan_%282018%29.jpg",
-    "licenseURL": "https://creativecommons.org/licenses/by/3.0/"
-  },
-  {
-    "author": "© Oliver Mark",
-    "license": "CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Oliver_Mark_-_Benazir_Bhutto%2C_Dubai_2006_%28cropped%29.jpg",
-    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/"
-  },
-  {
-    "author": "Airman Gerald B. Johnson",
-    "license": "Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Corazon_Aquino_1986.jpg",
-    "licenseURL": null
-  },
-  {
+  "42": {
     "author": "PMO Barbados",
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Ellen_Johnson-Sirleaf_%282022%29_%28cropped%29.jpg",
     "licenseURL": null
   },
-  {
+  "43": {
     "author": "Ministry of State Secretariat of the Republic of Indonesia",
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Joko_Widodo_2019_official_portrait.jpg",
     "licenseURL": null,
     "focus": 5
   },
-  {
-    "author": "Unknown author",
-    "license": "Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Ataturk1930s.jpg",
-    "licenseURL": null,
-    "focus": 5
-  },
-  {
-    "author": "Willem van de Poll",
-    "license": "CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Golda_Meir_%281964%29_cropped.jpg",
-    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/"
-  },
-  {
-    "author": "Ministry of the Presidency. Government of Spain",
-    "license": "Attribution",
-    "source": "https://commons.wikimedia.org/wiki/File:%28Olof_Palme%29_Felipe_Gonz%C3%A1lez_ofrece_una_rueda_de_prensa_junto_al_primer_ministro_de_Suecia._Pool_Moncloa._28_de_septiembre_de_1984_%28cropped%29.jpeg",
-    "licenseURL": null
-  },
-  {
+  "47": {
     "author": "대한민국 대통령실",
     "license": "CC BY 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:South_Korea_President_Yoon_Suk_Yeol_portrait_%28crop%29.jpg",
     "licenseURL": "https://creativecommons.org/licenses/by/3.0/"
   },
-  {
+  "48": {
     "author": "Junta de Andalucía",
     "license": "CC BY-SA 2.0",
     "source": "https://commons.wikimedia.org/wiki/File:2023-11-16_Gala_de_los_Latin_Grammy%2C_03_%28cropped%2902.jpg",
     "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0/",
     "focus": 5
   },
-  {
+  "49": {
     "author": "Bryan Berlin",
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Mohamed_Salah_Argentina_v_Egypt_7_July_2026-163_%28cropped%29.jpg",
     "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
     "focus": 5
   },
-  {
+  "50": {
     "author": "Korea.net / Korean Culture and Information Service (Jeon Han)",
     "license": "CC BY-SA 2.0",
     "source": "https://commons.wikimedia.org/wiki/File:PSY_EMTV_logo_27_%288198008711%29.jpg",
     "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0/",
     "focus": 5
   },
-  {
+  "51": {
     "author": "Jonathan Mazin",
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Malala_at_the_2026_Nobel_Peace_Prize_Ceremony_%28cropped%29.jpg",
     "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
     "focus": 5
   },
-  {
+  "52": {
     "author": "Barcex",
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:25th_Laureus_World_Sports_Awards_-_Red_Carpet_-_Usain_Bolt_-_240422_190142_%28cropped%29.jpg",
     "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
     "focus": 5
   },
-  {
+  "53": {
     "author": "Natasha Baucas",
     "license": "CC BY 2.0",
     "source": "https://commons.wikimedia.org/wiki/File:HayaoMiyazakiCCJuly09.jpg",
     "licenseURL": "https://creativecommons.org/licenses/by/2.0/",
     "focus": 5
   },
-  {
+  "54": {
     "author": "Harald Krichel",
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Dua_Lipa-69798_%28cropped%29.jpg",
     "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/"
   },
-  {
+  "55": {
     "author": "Tatiana from Moscow, Russia",
     "license": "CC BY-SA 2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Roger_Federer_2015_%28cropped%29.jpg",
     "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0/",
     "focus": 5
   },
-  {
+  "56": {
     "author": "Kushal Das",
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Greta_Thunberg_in_May_2026_%28cropped_3x4%29.jpg",
     "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
     "focus": 5
   },
-  {
+  "57": {
     "author": "Kotoviski photograph by Henryk Kotowski",
     "license": "CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:YoussouNdour20090913.jpg",
     "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/"
   },
-  {
+  "58": {
     "author": "Harald Krichel",
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Michelle_Yeoh-2268.jpg",
     "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
     "focus": 5
   },
-  {
-    "author": "Distributed by Celluloid Records",
+  "60": {
+    "author": "Christopher Michel",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Jennifer_Doudna_by_Christopher_Michel_in_2023_01.jpg",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "focus": 5
+  },
+  "61": {
+    "author": "Anderseidesvik",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Jensen_Huang_Stanford_2026-04-30_010_%28cropped%29.jpg",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "62": {
+    "author": "Steffen Prößdorf",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2024-08-25_Motorsport%2C_Formel_1%2C_Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3973_by_Stepro_%28medium_crop%29.jpg",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "focus": 5
+  },
+  "63": {
+    "author": "Raph_PH",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Beyonc%C3%A9_-_Tottenham_Hotspur_Stadium_-_1st_June_2023_%2810_of_118%29_%2852946364598%29_%28best_crop%29.jpg",
+    "licenseURL": "https://creativecommons.org/licenses/by/2.0/",
+    "focus": 5
+  },
+  "64": {
+    "author": "Number 10",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ed_Sheeran_2022_%283x4_crop%29.jpg",
+    "licenseURL": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "65": {
+    "author": "Gabriel Brooks",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Guillermo_del_Toro_at_the_2026_Sundance_Film_Festival_01_%28cropped%29.jpg",
+    "licenseURL": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "66": {
+    "author": "Andymiah",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Novak_Djokovic_Paris_2024_Olympic_Games_%28cropped%29.jpg",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "focus": 5
+  },
+  "67": {
+    "author": "Summit",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tim_Berners-Lee_at_the_2025_Web_Summit_%28Cropped%29.jpg",
+    "licenseURL": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "68": {
+    "author": "Bollywood Hungama",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Shah_Rukh_Khan_graces_the_launch_of_the_new_Santro_%28cropped%29.jpg",
+    "licenseURL": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "69": {
+    "author": "Hameltion",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Iga_Swiatek_2023_Cropped_%2B_Retouched.jpg",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "focus": 5
+  },
+  "70": {
+    "author": "The White House",
     "license": "Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Fela_Kuti_circa_1986.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:2025_Andrea_Bocelli_in_the_White_House_Oval_Office_on_October_17_%28cropped%29.jpg",
     "licenseURL": null
+  },
+  "71": {
+    "author": "Cesar Itiberê/PR",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cyril_Ramaphosa_e_Michel_Temer_2_%28cropped%29.jpg",
+    "licenseURL": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "72": {
+    "author": "外務省 (MOFA)",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Official_portrait_of_Sanae_Takaichi%2C_Prime_Minister_of_Japan_%28HD%29.jpg",
+    "licenseURL": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "73": {
+    "author": "UK Prime Minister’s Office, contains public sector information licensed under the Open Government Licence v3.0",
+    "license": "OGL 3",
+    "source": "https://commons.wikimedia.org/wiki/File:Prime_Minister_Keir_Starmer_Portrait_%28cropped%29.jpg",
+    "licenseURL": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+  },
+  "74": {
+    "author": "U.S. Secretary of Defense",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Prime_Minister_of_Singapore_Lawrence_Wong_250530-D-PM193-4275_%282025%29.jpg",
+    "licenseURL": null
+  },
+  "75": {
+    "author": "Himanshu Arya Khowal",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rahul_Gandhi.png",
+    "licenseURL": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "76": {
+    "author": "Republic of  Korea",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:John_Mahama_in_South_Korea_2026.jpeg",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "77": {
+    "author": "Imran Khan",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Prime_Minister_Imran_Khan_Adresses_the_Forum_01.jpg",
+    "licenseURL": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "78": {
+    "author": "Office of the President of the Philippines",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_President_Ferdinand_R._Marcos%2C_Jr_%28cropped2%29.jpg",
+    "licenseURL": null
+  },
+  "79": {
+    "author": "Rory Arnold",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Turkish_President_Recep_Tayyip_Erdo%C4%9Fan_in_January_2024_%28cropped%29.jpg",
+    "licenseURL": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "80": {
+    "author": "Avi Ohayon/Government Press Office of Israel",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Benjamin_Netanyahu%2C_February_2023_%28cropped%29%28b%29.jpg",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "focus": 5
+  },
+  "81": {
+    "author": "Lowe Lilliehorn",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ulf_Kristersson_June_2025_%28cropped2%29.jpg",
+    "licenseURL": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "82": {
+    "author": "FreeTrash",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Burna_Boy_in_2025.jpg",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "focus": 5
   }
-]
+}

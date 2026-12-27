@@ -4,15 +4,16 @@ import credits from './credits.json' with {type:'json'}
 mkdirSync('dist/server',{recursive:true})
 mkdirSync('dist/.openai',{recursive:true})
 copyFileSync('.openai/hosting.json','dist/.openai/hosting.json')
-const photos=people.map(({id},i)=>{
-  if(id!==i||!credits[i]?.author)throw Error('Check profile '+i)
-  return read('public/'+i+'.webp').toString('base64')
-})
+const photos={}
+for(const {id,livingChecked} of people){
+  if(!livingChecked||photos[id]||!credits[id]?.author)throw Error('Check profile '+id)
+  photos[id]=read('public/'+id+'.webp').toString('base64')
+}
 const page=read('index.html','utf8')
   .replace('/*ROSTER*/',()=>JSON.stringify(people).replaceAll('<','\\u003c'))
   .replace('/*CREDITS*/',()=>JSON.stringify(credits).replaceAll('<','\\u003c'))
   .replace(/@(\w+)\.png/g,(_,id)=>'data:image/png;base64,'+read('public/'+id+'.png').toString('base64'))
-const worker=read('worker.js','utf8').replace(/^import people .*$/m,'const people={length:'+people.length+'}')
+const worker=read('worker.js','utf8').replace(/^import people .*$/m,'const people='+JSON.stringify(people.map(({id})=>({id}))))
 const path='dist/server/index.js'
 let source=''
 if (process.env.RELEASE === '1') {

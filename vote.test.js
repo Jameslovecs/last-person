@@ -6,26 +6,30 @@ import {ballot} from './worker.js'
 test('one vote, shared totals, tie, rollover and winner',async()=>{
  const db=database()
  const vote=(id,day,person)=>ballot(db,id,person==null?null:{person,day},day*86400000)
- assert.equal((await vote('a',1,0)).mine,0)
- assert.equal((await vote('a',1,2)).mine,0)
+ assert.equal((await vote('a',1,60)).mine,60)
+ assert.equal((await vote('a',1,2)).mine,60)
  assert.equal((await vote('b',1)).results.length,0)
  assert.equal((await vote('b',1,2)).total,2)
- assert.equal((await vote('a',2)).history[0].person,0)
- assert.equal((await vote('a',2,0)).error,'closed')
+ assert.equal((await vote('a',2)).history[0].person,60)
+ assert.equal((await vote('a',2,60)).error,'closed')
  assert.equal((await ballot(db,'a',{day:1,person:2},172800000)).error,'closed')
- for(let d=2;d<people.length;d++) await vote('a',d,d-1)
- assert.deepEqual((await vote('b',people.length+1)).active,[people.length-1])
- assert.equal((await vote('b',people.length+1,people.length-1)).error,'closed')
+ for(let d=2;d<people.length;d++) await vote('a',d,people[d-1].id)
+ assert.deepEqual((await vote('b',people.length+1)).active,[people.at(-1).id])
+ assert.equal((await vote('b',people.length+1,people.at(-1).id)).error,'closed')
 })
-test('old and new IDs coexist without changing the tally',async()=>{
+test('retired profile links and ballots do not transfer to new candidates',async()=>{
  const db=database()
- await ballot(db,'first',{person:0,day:0},0)
- const next=await ballot(db,'second',{person:59,day:0},0)
- assert.equal(next.total,2)
- assert.equal(next.mine,59)
- assert.equal((await ballot(db,'third',{person:60,day:0},0)).error,'closed')
- assert.equal((await ballot(db,'first',null,0)).mine,0)
- assert.equal((await ballot(db,'third',null,86400000)).active.includes(59),true)
+ await ballot(db,'existing',{person:2,day:0},0)
+ await db.prepare('INSERT INTO votes VALUES(?,?,?)').bind(0,'retired',0).run()
+ const before=await ballot(db,'retired',null,0)
+ assert.equal(before.mine,null)
+ assert.equal(before.total,1)
+ assert.equal(before.active.includes(0),false)
+ assert.equal((await ballot(db,'retired',{person:0,day:0},0)).error,'closed')
+ assert.equal((await ballot(db,'retired',{person:82,day:0},0)).mine,82)
+ assert.equal((await ballot(db,'retired',{person:3,day:0},0)).mine,82)
+ assert.equal((await ballot(db,'existing',{person:60,day:0},0)).mine,2)
+ assert.equal((await ballot(db,'existing',null,0)).total,2)
 })
 
 test('profiles have stable IDs, bilingual facts, portrait credits and distinct biographies', async()=>{
@@ -35,10 +39,12 @@ test('profiles have stable IDs, bilingual facts, portrait credits and distinct b
  assert.equal(new Set(people.map(p=>p.wiki)).size,people.length)
  assert.equal(new Set(people.map(p=>p.country)).size,36)
  assert.equal(people.filter(p=>p.category===7).length,24)
- assert.equal(people[0].name[0],'Albert Einstein')
- assert.equal(people[23].wiki,'Leonardo_da_Vinci')
- for(const [i,p] of people.entries()){
-  assert.equal(i,p.id)
+ const retired=[0, 1, 7, 11, 12, 14, 15, 18, 20, 21, 23, 24, 33, 36, 37, 38, 39, 40, 41, 44, 45, 46, 59]
+ assert.equal(new Set(people.map(p=>p.id)).size,60)
+ for(const p of people){
+  const i=p.id
+  assert.ok(!retired.includes(i))
+  assert.match(p.livingChecked,/^\d{4}-\d{2}-\d{2}$/)
   for(const field of [p.bio,p.name,p.role]){
    assert.equal(field.length,2)
    assert.ok(field.every(Boolean))

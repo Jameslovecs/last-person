@@ -1,4 +1,5 @@
 import people from './people.json' with {type:'json'}
+const eligible=people.map(p=>p.id)
 const dayLength = 86400000
 export async function ballot(db, voter, body, now = Date.now()) {
   const day = Math.floor(now / dayLength)
@@ -6,19 +7,24 @@ export async function ballot(db, voter, body, now = Date.now()) {
   // Earlier rounds are immutable. Break ties by first vote received.
   const past = await db.prepare(`SELECT day, person, count(*) AS votes FROM votes WHERE day < ?
     GROUP BY day, person ORDER BY day, votes DESC, min(rowid)`).bind(day).all()
-  const active = Array.from({length:people.length},(_,i)=>i)
+  const active = [...eligible]
   const history = []
   for(const row of past.results){
-    if(history.at(-1)?.day===row.day) continue
+    if(history.at(-1)?.day===row.day || !active.includes(row.person)) continue
     active.splice(active.indexOf(row.person),1)
     history.push(row)
   }
   if(body){
     if(body.day!==day || !active.includes(body.person) || active.length<2) return {error:'closed'}
-    await db.prepare('INSERT OR IGNORE INTO votes VALUES(?,?,?)').bind(day,voter,body.person).run()
+    // A retired pick can be replaced once. A valid vote stays locked.
+    await db.prepare(`INSERT INTO votes VALUES(?,?,?) ON CONFLICT(day,voter)
+      DO UPDATE SET person=excluded.person WHERE votes.person NOT IN (${eligible.join(',')})`)
+      .bind(day,voter,body.person).run()
   }
-  const {results} = await db.prepare('SELECT person,count(*) AS votes FROM votes WHERE day=? GROUP BY person ORDER BY votes DESC,min(rowid)').bind(day).all()
-  const mine = await db.prepare('SELECT person FROM votes WHERE day=? AND voter=?').bind(day,voter).first()
+  const {results:rows} = await db.prepare('SELECT person,count(*) AS votes FROM votes WHERE day=? GROUP BY person ORDER BY votes DESC,min(rowid)').bind(day).all()
+  const results=rows.filter(row=>active.includes(row.person))
+  const pick = await db.prepare('SELECT person FROM votes WHERE day=? AND voter=?').bind(day,voter).first()
+  const mine=active.includes(pick?.person)?pick:null
   return {day,now,active,history,mine:mine?.person??null,total:results.reduce((n,r)=>n+r.votes,0),results:mine?results:[]}
 }
 export default {async fetch(req,env){
