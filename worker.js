@@ -22,6 +22,7 @@ export async function ballot(db, voter, body, now = Date.now()) {
 }
 export default {async fetch(req,env){
   const path=new URL(req.url).pathname
+  if(path==='/source.zip' && typeof SOURCE==='string')return new Response(Uint8Array.from(atob(SOURCE),c=>c.charCodeAt(0)),{headers:{'content-type':'application/zip','content-disposition':'attachment; filename=last-person.zip'}})
   if(path==='/api'){
     if(!['GET','POST'].includes(req.method))return new Response(null,{status:405})
     let body

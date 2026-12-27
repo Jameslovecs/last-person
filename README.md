@@ -22,3 +22,5 @@ Run npm run build to inline all PNGs into dist/server/index.js. Deploy the resul
 Each UTC date accepts one ballot per anonymous browser cookie. The server derives the next round from closed days in chronological order. The highest vote count loses, with earliest first vote breaking ties. Empty days are skipped. After 23 eliminations the season ends. A new season needs a fresh database. Keep roster IDs stable throughout a season.
 
 The server stores a random browser ID, UTC day number and candidate index. Clearing cookies or changing browsers permits another vote. This is a casual poll without verified identity or bot protection. Add abuse controls before a high-traffic launch. Do not commit database files, credentials or environment variables.
+
+For a public release with a downloadable source snapshot, run RELEASE=1 npm run build from a clean Git checkout after committing. The /source.zip endpoint then serves only the files explicitly listed in build.js from HEAD.
