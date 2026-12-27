@@ -25,7 +25,7 @@ export async function ballot(db, voter, body, now = Date.now()) {
   const results=rows.filter(row=>active.includes(row.person))
   const pick = await db.prepare('SELECT person FROM votes WHERE day=? AND voter=?').bind(day,voter).first()
   const mine=active.includes(pick?.person)?pick:null
-  return {day,now,active,history,mine:mine?.person??null,total:results.reduce((n,r)=>n+r.votes,0),results:mine?results:[]}
+  return {day,now,active,history,mine:mine?.person??null,total:results.reduce((n,r)=>n+r.votes,0),results}
 }
 export default {async fetch(req,env){
   const path=new URL(req.url).pathname
@@ -49,5 +49,5 @@ export default {async fetch(req,env){
     const state=await ballot(env.DB,id,body)
     return Response.json(state,{headers,status:state.error?409:200})
   }
-  return new Response(path==='/'?PAGE:'Not found',{status:path==='/'?200:404,headers:{'content-type':'text/html; charset=utf-8'}})
+  return new Response(path==='/'?PAGE:'Not found',{status:path==='/'?200:404,headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-cache'}})
 }}

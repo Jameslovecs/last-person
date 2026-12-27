@@ -19,9 +19,9 @@ Run npm run build to package the roster, artwork, portraits and credits into dis
 
 ## Rules and limitations
 
-Each UTC date accepts one ballot per anonymous browser cookie. The server derives the next round from closed days in chronological order. The highest vote count loses, with earliest first vote breaking ties. Empty days are skipped. After 57 eliminations the season ends. A new season needs a fresh database. Keep roster IDs stable throughout a season.
+Live totals are public even before voting. Only the request’s own choice is returned in the personal selection field. Each UTC date accepts one ballot per anonymous browser cookie. The server derives the next round from closed days in chronological order. The highest vote count loses, with earliest first vote breaking ties. Empty days are skipped. After 57 eliminations the season ends. A new season needs a fresh database. Keep roster IDs stable throughout a season.
 
-The server stores a random browser ID, UTC day number and candidate index. Clearing cookies or changing browsers permits another vote. This is a casual poll without verified identity or bot protection. Add abuse controls before a high-traffic launch. Do not commit database files, credentials or environment variables.
+The server stores a random browser ID, UTC day number and candidate index. The page also keeps the last confirmed day and candidate in local storage to restore the selection if a cookie disappears. This local reminder never contributes to counts. Clearing site data or changing browsers permits another vote. This is a casual poll without verified identity or bot protection. Add abuse controls before a high-traffic launch. Do not commit database files, credentials or environment variables.
 
 For a public release with a downloadable source snapshot, run RELEASE=1 npm run build from a clean Git checkout after committing. The /source.zip endpoint then serves only the files explicitly listed in build.js from HEAD.
 

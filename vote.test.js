@@ -8,7 +8,10 @@ test('one vote, shared totals, tie, rollover and winner',async()=>{
  const vote=(id,day,person)=>ballot(db,id,person==null?null:{person,day},day*86400000)
  assert.equal((await vote('a',1,60)).mine,60)
  assert.equal((await vote('a',1,2)).mine,60)
- assert.equal((await vote('b',1)).results.length,0)
+ const visitor=await vote('b',1)
+ assert.equal(visitor.mine,null)
+ assert.equal(visitor.results[0].person,60)
+ assert.equal(visitor.results[0].votes,1)
  assert.equal((await vote('b',1,2)).total,2)
  assert.equal((await vote('a',2)).history[0].person,60)
  assert.equal((await vote('a',2,60)).error,'closed')
@@ -66,4 +69,25 @@ test('removed candidates are absent from voting and results',async()=>{
  assert.equal(state.total,1)
  assert.deepEqual(state.results.map(r=>r.person),[2])
  assert.deepEqual((await ballot(db,'voter',null,172800000)).history.map(h=>h.person),[2])
+})
+
+test('API exposes aggregate results on return even without the original cookie',async()=>{
+ const {default:app}=await import('./worker.js')
+ const DB=database()
+ const request=(cookie,body)=>app.fetch(new Request('https://test.local/api',{
+  method:body?'POST':'GET',headers:{cookie,'content-type':'application/json'},
+  body:body?JSON.stringify(body):undefined
+ }),{DB})
+ const first=await request('')
+ const cookie=first.headers.get('set-cookie').split(';')[0]
+ const {day}=await first.json()
+ const cast=await (await request(cookie,{day,person:13})).json()
+ assert.equal(cast.mine,13)
+ const returning=await (await request(cookie)).json()
+ assert.equal(returning.mine,13)
+ const fresh=await (await request('')).json()
+ assert.equal(fresh.mine,null)
+ assert.equal(fresh.total,1)
+ assert.deepEqual(fresh.results,[{person:13,votes:1}])
+ assert.equal((await (await request(cookie,{day,person:4})).json()).mine,13)
 })
