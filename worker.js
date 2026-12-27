@@ -1,3 +1,4 @@
+import people from './people.json' with {type:'json'}
 const dayLength = 86400000
 export async function ballot(db, voter, body, now = Date.now()) {
   const day = Math.floor(now / dayLength)
@@ -5,7 +6,7 @@ export async function ballot(db, voter, body, now = Date.now()) {
   // Earlier rounds are immutable. Break ties by first vote received.
   const past = await db.prepare(`SELECT day, person, count(*) AS votes FROM votes WHERE day < ?
     GROUP BY day, person ORDER BY day, votes DESC, min(rowid)`).bind(day).all()
-  const active = Array.from({length:24},(_,i)=>i)
+  const active = Array.from({length:people.length},(_,i)=>i)
   const history = []
   for(const row of past.results){
     if(history.at(-1)?.day===row.day) continue
@@ -22,7 +23,9 @@ export async function ballot(db, voter, body, now = Date.now()) {
 }
 export default {async fetch(req,env){
   const path=new URL(req.url).pathname
-  if(path==='/source.zip' && typeof SOURCE==='string')return new Response(Uint8Array.from(atob(SOURCE),c=>c.charCodeAt(0)),{headers:{'content-type':'application/zip','content-disposition':'attachment; filename=last-person.zip'}})
+  const portrait=path.match(/^\/portrait\/(\d+)\.webp$/)
+  if(portrait && PHOTOS[portrait[1]])return new Response(Uint8Array.from(atob(PHOTOS[portrait[1]]),c=>c.charCodeAt(0)),{headers:{'content-type':'image/webp','cache-control':'public,max-age=86400'}})
+  if(path==='/source.zip' && SOURCE)return new Response(Uint8Array.from(atob(SOURCE),c=>c.charCodeAt(0)),{headers:{'content-type':'application/zip','content-disposition':'attachment; filename=last-person.zip'}})
   if(path==='/api'){
     if(!['GET','POST'].includes(req.method))return new Response(null,{status:405})
     let body

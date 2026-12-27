@@ -1,16 +1,25 @@
 import {readFileSync as read,writeFileSync as write,mkdirSync,copyFileSync} from 'node:fs'
+import people from './people.json' with {type:'json'}
+import credits from './credits.json' with {type:'json'}
 mkdirSync('dist/server',{recursive:true})
 mkdirSync('dist/.openai',{recursive:true})
 copyFileSync('.openai/hosting.json','dist/.openai/hosting.json')
-const page=read('index.html','utf8').replace(/@(\w+)\.png/g,(_,id)=>'data:image/png;base64,'+read('public/'+id+'.png').toString('base64'))
-write('dist/server/index.js','const PAGE='+JSON.stringify(page)+';\n'+read('worker.js','utf8'))
-
-// Include a snapshot of the reviewed public source files on release builds only.
+const photos=people.map(({id},i)=>{
+  if(id!==i||!credits[i]?.author)throw Error('Check profile '+i)
+  return read('public/'+i+'.webp').toString('base64')
+})
+const page=read('index.html','utf8')
+  .replace('/*ROSTER*/',()=>JSON.stringify(people).replaceAll('<','\\u003c'))
+  .replace('/*CREDITS*/',()=>JSON.stringify(credits).replaceAll('<','\\u003c'))
+  .replace(/@(\w+)\.png/g,(_,id)=>'data:image/png;base64,'+read('public/'+id+'.png').toString('base64'))
+const worker=read('worker.js','utf8').replace(/^import people .*$/m,'const people={length:'+people.length+'}')
+const path='dist/server/index.js'
+let source=''
 if (process.env.RELEASE === '1') {
   const {execFileSync}=await import('node:child_process')
   const zip=execFileSync('git',['archive','--format=zip','HEAD','--',
     '.gitignore','.openai/hosting.json','README.md','art.py','build.js','db.js',
-    'dev.js','index.html','package.json','public','vote.test.js','worker.js'])
-  const path='dist/server/index.js'
-  write(path,'const SOURCE="'+zip.toString('base64')+'";\n'+read(path,'utf8'))
+    'dev.js','index.html','package.json','public','people.json','credits.json','vote.test.js','worker.js'])
+  source=zip.toString('base64')
 }
+write(path,`const SOURCE="${source}", PAGE=${JSON.stringify(page)}, PHOTOS=${JSON.stringify(photos)};\n${worker}`)

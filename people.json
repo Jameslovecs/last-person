@@ -1,0 +1,1082 @@
+[
+  {
+    "id": 0,
+    "name": [
+      "Albert Einstein",
+      "爱因斯坦"
+    ],
+    "role": [
+      "Physicist",
+      "物理学家"
+    ],
+    "category": 1,
+    "country": "DE",
+    "bio": [
+      "Published the special theory of relativity in 1905 and won the Nobel Prize for explaining the photoelectric effect.",
+      "1905 年发表狭义相对论，因解释光电效应获诺贝尔物理学奖。"
+    ],
+    "wiki": "Albert_Einstein"
+  },
+  {
+    "id": 1,
+    "name": [
+      "Steve Jobs",
+      "乔布斯"
+    ],
+    "role": [
+      "Entrepreneur",
+      "企业家"
+    ],
+    "category": 2,
+    "country": "US",
+    "bio": [
+      "Co-founded Apple and introduced the first iPhone in 2007.",
+      "苹果公司联合创始人，2007 年发布初代 iPhone。"
+    ],
+    "wiki": "Steve_Jobs"
+  },
+  {
+    "id": 2,
+    "name": [
+      "Lionel Messi",
+      "梅西"
+    ],
+    "role": [
+      "Footballer",
+      "足球运动员"
+    ],
+    "category": 3,
+    "country": "AR",
+    "bio": [
+      "Captained Argentina to victory at the 2022 World Cup.",
+      "作为队长带领阿根廷赢得 2022 年世界杯。"
+    ],
+    "wiki": "Lionel_Messi"
+  },
+  {
+    "id": 3,
+    "name": [
+      "Taylor Swift",
+      "泰勒·斯威夫特"
+    ],
+    "role": [
+      "Singer",
+      "歌手"
+    ],
+    "category": 4,
+    "country": "US",
+    "bio": [
+      "Became the first artist to win the Grammy for Album of the Year four times.",
+      "首位四次获得格莱美年度专辑奖的音乐人。"
+    ],
+    "wiki": "Taylor_Swift"
+  },
+  {
+    "id": 4,
+    "name": [
+      "Elon Musk",
+      "马斯克"
+    ],
+    "role": [
+      "Entrepreneur",
+      "企业家"
+    ],
+    "category": 2,
+    "country": "ZA",
+    "bio": [
+      "Born in Pretoria, he founded SpaceX and led Tesla’s expansion into mass-market electric cars.",
+      "出生于比勒陀利亚，创办 SpaceX 并推动特斯拉电动汽车走向大众市场。"
+    ],
+    "wiki": "Elon_Musk"
+  },
+  {
+    "id": 5,
+    "name": [
+      "LeBron James",
+      "詹姆斯"
+    ],
+    "role": [
+      "Basketball player",
+      "篮球运动员"
+    ],
+    "category": 3,
+    "country": "US",
+    "bio": [
+      "Passed Kareem Abdul-Jabbar in 2023 to become the NBA’s all-time leading scorer in the regular season.",
+      "2023 年超越贾巴尔，成为 NBA 常规赛历史得分王。"
+    ],
+    "wiki": "LeBron_James"
+  },
+  {
+    "id": 6,
+    "name": [
+      "Jackie Chan",
+      "成龙"
+    ],
+    "role": [
+      "Actor",
+      "演员"
+    ],
+    "category": 5,
+    "country": "CN",
+    "bio": [
+      "Brought Hong Kong action comedy to international audiences with films including Police Story and Rush Hour.",
+      "凭《警察故事》和《尖峰时刻》等作品将香港动作喜剧带向世界。"
+    ],
+    "wiki": "Jackie_Chan"
+  },
+  {
+    "id": 7,
+    "name": [
+      "Vincent van Gogh",
+      "梵高"
+    ],
+    "role": [
+      "Painter",
+      "画家"
+    ],
+    "category": 6,
+    "country": "NL",
+    "bio": [
+      "Painted The Starry Night in 1889 while living in Saint-Rémy in southern France.",
+      "1889 年在法国南部圣雷米创作《星月夜》。"
+    ],
+    "wiki": "Vincent_van_Gogh"
+  },
+  {
+    "id": 8,
+    "name": [
+      "Serena Williams",
+      "小威廉姆斯"
+    ],
+    "role": [
+      "Tennis player",
+      "网球运动员"
+    ],
+    "category": 3,
+    "country": "US",
+    "bio": [
+      "Won 23 Grand Slam singles titles, a women’s record in the Open Era.",
+      "获得 23 个大满贯单打冠军，创下公开赛年代女子纪录。"
+    ],
+    "wiki": "Serena_Williams"
+  },
+  {
+    "id": 9,
+    "name": [
+      "Keanu Reeves",
+      "基努·里维斯"
+    ],
+    "role": [
+      "Actor",
+      "演员"
+    ],
+    "category": 5,
+    "country": "CA",
+    "bio": [
+      "Played Neo in The Matrix and the title character in John Wick.",
+      "在《黑客帝国》中饰演尼奥，在《疾速追杀》中饰演约翰·威克。"
+    ],
+    "wiki": "Keanu_Reeves"
+  },
+  {
+    "id": 10,
+    "name": [
+      "Cristiano Ronaldo",
+      "C 罗"
+    ],
+    "role": [
+      "Footballer",
+      "足球运动员"
+    ],
+    "category": 3,
+    "country": "PT",
+    "bio": [
+      "Captained Portugal to its first European Championship title in 2016.",
+      "2016 年率领葡萄牙首次赢得欧洲杯。"
+    ],
+    "wiki": "Cristiano_Ronaldo"
+  },
+  {
+    "id": 11,
+    "name": [
+      "Michael Jackson",
+      "迈克尔·杰克逊"
+    ],
+    "role": [
+      "Singer",
+      "歌手"
+    ],
+    "category": 4,
+    "country": "US",
+    "bio": [
+      "Released Thriller in 1982 and helped turn music videos into short films.",
+      "1982 年发行《颤栗》，推动音乐录像向短片形式发展。"
+    ],
+    "wiki": "Michael_Jackson"
+  },
+  {
+    "id": 12,
+    "name": [
+      "Jimi Hendrix",
+      "吉米·亨德里克斯"
+    ],
+    "role": [
+      "Guitarist",
+      "吉他手"
+    ],
+    "category": 4,
+    "country": "US",
+    "bio": [
+      "Explored distortion and feedback on electric guitar and headlined Woodstock in 1969.",
+      "探索电吉他的失真与反馈音效，1969 年在伍德斯托克音乐节压轴演出。"
+    ],
+    "wiki": "Jimi_Hendrix"
+  },
+  {
+    "id": 13,
+    "name": [
+      "Bill Gates",
+      "比尔·盖茨"
+    ],
+    "role": [
+      "Entrepreneur",
+      "企业家"
+    ],
+    "category": 2,
+    "country": "US",
+    "bio": [
+      "Co-founded Microsoft with Paul Allen in 1975 and later focused on global health philanthropy.",
+      "1975 年与保罗·艾伦共同创办微软，后来投身全球健康公益事业。"
+    ],
+    "wiki": "Bill_Gates"
+  },
+  {
+    "id": 14,
+    "name": [
+      "Frida Kahlo",
+      "弗里达·卡罗"
+    ],
+    "role": [
+      "Painter",
+      "画家"
+    ],
+    "category": 6,
+    "country": "MX",
+    "bio": [
+      "Explored identity, pain and Mexican culture in self-portraits such as The Two Fridas.",
+      "通过《两个弗里达》等自画像探索身份、疼痛与墨西哥文化。"
+    ],
+    "wiki": "Frida_Kahlo"
+  },
+  {
+    "id": 15,
+    "name": [
+      "Nikola Tesla",
+      "特斯拉"
+    ],
+    "role": [
+      "Inventor",
+      "发明家"
+    ],
+    "category": 1,
+    "country": "RS",
+    "bio": [
+      "Developed an induction motor and helped establish alternating current power systems.",
+      "研制感应电动机，推动交流供电系统发展。"
+    ],
+    "wiki": "Nikola_Tesla"
+  },
+  {
+    "id": 16,
+    "name": [
+      "Michael Jordan",
+      "乔丹"
+    ],
+    "role": [
+      "Basketball player",
+      "篮球运动员"
+    ],
+    "category": 3,
+    "country": "US",
+    "bio": [
+      "Won six NBA championships with the Chicago Bulls in the 1990s.",
+      "20 世纪 90 年代随芝加哥公牛队六次夺得 NBA 总冠军。"
+    ],
+    "wiki": "Michael_Jordan"
+  },
+  {
+    "id": 17,
+    "name": [
+      "Adele",
+      "阿黛尔"
+    ],
+    "role": [
+      "Singer",
+      "歌手"
+    ],
+    "category": 4,
+    "country": "GB",
+    "bio": [
+      "Her album 21 featured Rolling in the Deep and Someone Like You.",
+      "专辑《21》收录了《Rolling in the Deep》和《Someone Like You》。"
+    ],
+    "wiki": "Adele"
+  },
+  {
+    "id": 18,
+    "name": [
+      "Isaac Newton",
+      "牛顿"
+    ],
+    "role": [
+      "Physicist",
+      "物理学家"
+    ],
+    "category": 1,
+    "country": "GB",
+    "bio": [
+      "Published the laws of motion and universal gravitation in the Principia in 1687.",
+      "1687 年在《自然哲学的数学原理》中发表运动定律和万有引力定律。"
+    ],
+    "wiki": "Isaac_Newton"
+  },
+  {
+    "id": 19,
+    "name": [
+      "Mark Zuckerberg",
+      "扎克伯格"
+    ],
+    "role": [
+      "Entrepreneur",
+      "企业家"
+    ],
+    "category": 2,
+    "country": "US",
+    "bio": [
+      "Co-founded Facebook in 2004 while studying at Harvard.",
+      "2004 年在哈佛大学就读期间与他人共同创办 Facebook。"
+    ],
+    "wiki": "Mark_Zuckerberg"
+  },
+  {
+    "id": 20,
+    "name": [
+      "Charlie Chaplin",
+      "卓别林"
+    ],
+    "role": [
+      "Actor",
+      "演员"
+    ],
+    "category": 5,
+    "country": "GB",
+    "bio": [
+      "Created the Tramp, the silent-film character seen in City Lights and Modern Times.",
+      "创造了《城市之光》和《摩登时代》中的流浪汉形象。"
+    ],
+    "wiki": "Charlie_Chaplin"
+  },
+  {
+    "id": 21,
+    "name": [
+      "Marie Curie",
+      "居里夫人"
+    ],
+    "role": [
+      "Physicist",
+      "物理学家"
+    ],
+    "category": 1,
+    "country": "PL",
+    "bio": [
+      "Born in Warsaw, she researched radioactivity in France and won Nobel Prizes in physics and chemistry.",
+      "出生于华沙，在法国研究放射性，获诺贝尔物理学奖和化学奖。"
+    ],
+    "wiki": "Marie_Curie"
+  },
+  {
+    "id": 22,
+    "name": [
+      "Simone Biles",
+      "拜尔斯"
+    ],
+    "role": [
+      "Gymnast",
+      "体操运动员"
+    ],
+    "category": 3,
+    "country": "US",
+    "bio": [
+      "Won the Olympic individual all-around title in both Rio in 2016 and Paris in 2024.",
+      "在 2016 年里约和 2024 年巴黎奥运会上夺得女子体操个人全能冠军。"
+    ],
+    "wiki": "Simone_Biles"
+  },
+  {
+    "id": 23,
+    "name": [
+      "Leonardo da Vinci",
+      "达·芬奇"
+    ],
+    "role": [
+      "Artist",
+      "艺术家"
+    ],
+    "category": 6,
+    "country": "IT",
+    "bio": [
+      "Painted the Mona Lisa and filled notebooks with studies of anatomy, flight and engineering.",
+      "创作《蒙娜丽莎》，并在笔记中研究解剖、飞行和工程。"
+    ],
+    "wiki": "Leonardo_da_Vinci"
+  },
+  {
+    "id": 24,
+    "name": [
+      "Nelson Mandela",
+      "纳尔逊·曼德拉"
+    ],
+    "role": [
+      "President",
+      "总统"
+    ],
+    "category": 7,
+    "country": "ZA",
+    "bio": [
+      "After 27 years in prison, he became South Africa’s first Black president in 1994.",
+      "历经 27 年监禁，1994 年成为南非首位黑人总统。"
+    ],
+    "wiki": "Nelson_Mandela"
+  },
+  {
+    "id": 25,
+    "name": [
+      "Angela Merkel",
+      "默克尔"
+    ],
+    "role": [
+      "Chancellor",
+      "总理"
+    ],
+    "category": 7,
+    "country": "DE",
+    "bio": [
+      "Served as Germany’s first female chancellor from 2005 to 2021.",
+      "2005 至 2021 年担任德国首位女总理。"
+    ],
+    "wiki": "Angela_Merkel"
+  },
+  {
+    "id": 26,
+    "name": [
+      "Barack Obama",
+      "奥巴马"
+    ],
+    "role": [
+      "President",
+      "总统"
+    ],
+    "category": 7,
+    "country": "US",
+    "bio": [
+      "Served as the 44th US president from 2009 to 2017 and signed the Affordable Care Act.",
+      "2009 至 2017 年担任美国第 44 任总统，签署《平价医疗法案》。"
+    ],
+    "wiki": "Barack_Obama"
+  },
+  {
+    "id": 27,
+    "name": [
+      "Xi Jinping",
+      "习近平"
+    ],
+    "role": [
+      "President",
+      "国家主席"
+    ],
+    "category": 7,
+    "country": "CN",
+    "bio": [
+      "Became general secretary of the Communist Party of China in 2012 and president of China in 2013.",
+      "2012 年出任中共中央总书记，2013 年出任中国国家主席。"
+    ],
+    "wiki": "Xi_Jinping"
+  },
+  {
+    "id": 28,
+    "name": [
+      "Narendra Modi",
+      "莫迪"
+    ],
+    "role": [
+      "Prime minister",
+      "总理"
+    ],
+    "category": 7,
+    "country": "IN",
+    "bio": [
+      "Became prime minister in 2014 after serving as chief minister of Gujarat.",
+      "曾任古吉拉特邦首席部长，2014 年出任印度总理。"
+    ],
+    "wiki": "Narendra_Modi"
+  },
+  {
+    "id": 29,
+    "name": [
+      "Donald Trump",
+      "特朗普"
+    ],
+    "role": [
+      "President",
+      "总统"
+    ],
+    "category": 7,
+    "country": "US",
+    "bio": [
+      "Won the 2016 and 2024 US presidential elections, becoming the 45th and 47th president.",
+      "赢得 2016 和 2024 年美国总统选举，成为第 45 和第 47 任总统。"
+    ],
+    "wiki": "Donald_Trump"
+  },
+  {
+    "id": 30,
+    "name": [
+      "Emmanuel Macron",
+      "马克龙"
+    ],
+    "role": [
+      "President",
+      "总统"
+    ],
+    "category": 7,
+    "country": "FR",
+    "bio": [
+      "Won France’s presidential elections in 2017 and 2022 after serving as economy minister.",
+      "曾任法国经济部长，赢得 2017 和 2022 年总统选举。"
+    ],
+    "wiki": "Emmanuel_Macron"
+  },
+  {
+    "id": 31,
+    "name": [
+      "Lula da Silva",
+      "卢拉"
+    ],
+    "role": [
+      "President",
+      "总统"
+    ],
+    "category": 7,
+    "country": "BR",
+    "bio": [
+      "A former metalworker and union leader, he began a third presidential term in 2023.",
+      "曾是金属工人和工会领袖，2023 年开启第三个总统任期。"
+    ],
+    "wiki": "Luiz_Inácio_Lula_da_Silva"
+  },
+  {
+    "id": 32,
+    "name": [
+      "Claudia Sheinbaum",
+      "辛鲍姆"
+    ],
+    "role": [
+      "President",
+      "总统"
+    ],
+    "category": 7,
+    "country": "MX",
+    "bio": [
+      "A climate scientist and former mayor of Mexico City, she became Mexico’s first female president in 2024.",
+      "气候科学家，曾任墨西哥城市长，2024 年成为墨西哥首位女总统。"
+    ],
+    "wiki": "Claudia_Sheinbaum"
+  },
+  {
+    "id": 33,
+    "name": [
+      "Shinzo Abe",
+      "安倍晋三"
+    ],
+    "role": [
+      "Prime minister",
+      "首相"
+    ],
+    "category": 7,
+    "country": "JP",
+    "bio": [
+      "Japan’s longest-serving prime minister, he promoted an economic program known as Abenomics.",
+      "日本任职时间最长的首相，推行被称为“安倍经济学”的经济政策。"
+    ],
+    "wiki": "Shinzo_Abe"
+  },
+  {
+    "id": 34,
+    "name": [
+      "Jacinda Ardern",
+      "阿德恩"
+    ],
+    "role": [
+      "Prime minister",
+      "总理"
+    ],
+    "category": 7,
+    "country": "NZ",
+    "bio": [
+      "Led New Zealand from 2017 to 2023, including during the Christchurch mosque attacks and COVID-19 pandemic.",
+      "2017 至 2023 年任新西兰总理，任内应对基督城清真寺袭击和新冠疫情。"
+    ],
+    "wiki": "Jacinda_Ardern"
+  },
+  {
+    "id": 35,
+    "name": [
+      "Volodymyr Zelenskyy",
+      "泽连斯基"
+    ],
+    "role": [
+      "President",
+      "总统"
+    ],
+    "category": 7,
+    "country": "UA",
+    "bio": [
+      "A former actor, he won the 2019 presidential election and led Ukraine during Russia’s full-scale invasion in 2022.",
+      "曾是演员，2019 年当选总统，2022 年俄罗斯全面入侵时领导乌克兰。"
+    ],
+    "wiki": "Volodymyr_Zelenskyy"
+  },
+  {
+    "id": 36,
+    "name": [
+      "Margaret Thatcher",
+      "撒切尔夫人"
+    ],
+    "role": [
+      "Prime minister",
+      "首相"
+    ],
+    "category": 7,
+    "country": "GB",
+    "bio": [
+      "Served as the UK’s first female prime minister from 1979 to 1990.",
+      "1979 至 1990 年担任英国首位女首相。"
+    ],
+    "wiki": "Margaret_Thatcher"
+  },
+  {
+    "id": 37,
+    "name": [
+      "Lee Kuan Yew",
+      "李光耀"
+    ],
+    "role": [
+      "Prime minister",
+      "总理"
+    ],
+    "category": 7,
+    "country": "SG",
+    "bio": [
+      "Served as Singapore’s first prime minister from 1959 to 1990, including at independence in 1965.",
+      "1959 至 1990 年任新加坡首任总理，1965 年新加坡独立时在任。"
+    ],
+    "wiki": "Lee_Kuan_Yew"
+  },
+  {
+    "id": 38,
+    "name": [
+      "Mahatma Gandhi",
+      "甘地"
+    ],
+    "role": [
+      "Independence leader",
+      "独立运动领袖"
+    ],
+    "category": 7,
+    "country": "IN",
+    "bio": [
+      "Led nonviolent campaigns for Indian independence, including the Salt March in 1930.",
+      "领导印度独立运动中的非暴力抗争，包括 1930 年的食盐长征。"
+    ],
+    "wiki": "Mahatma_Gandhi"
+  },
+  {
+    "id": 39,
+    "name": [
+      "Kofi Annan",
+      "安南"
+    ],
+    "role": [
+      "UN secretary-general",
+      "联合国秘书长"
+    ],
+    "category": 7,
+    "country": "GH",
+    "bio": [
+      "Served as UN secretary-general from 1997 to 2006 and shared the 2001 Nobel Peace Prize with the UN.",
+      "1997 至 2006 年任联合国秘书长，2001 年与联合国共同获得诺贝尔和平奖。"
+    ],
+    "wiki": "Kofi_Annan"
+  },
+  {
+    "id": 40,
+    "name": [
+      "Benazir Bhutto",
+      "贝娜齐尔·布托"
+    ],
+    "role": [
+      "Prime minister",
+      "总理"
+    ],
+    "category": 7,
+    "country": "PK",
+    "bio": [
+      "First became prime minister in 1988 and returned for a second term in 1993.",
+      "1988 年首次出任巴基斯坦总理，1993 年再度出任总理。"
+    ],
+    "wiki": "Benazir_Bhutto"
+  },
+  {
+    "id": 41,
+    "name": [
+      "Corazon Aquino",
+      "科拉松·阿基诺"
+    ],
+    "role": [
+      "President",
+      "总统"
+    ],
+    "category": 7,
+    "country": "PH",
+    "bio": [
+      "Became president in 1986 after the People Power Revolution and served until 1992.",
+      "在人民力量革命后于 1986 年出任菲律宾总统，任职至 1992 年。"
+    ],
+    "wiki": "Corazon_Aquino"
+  },
+  {
+    "id": 42,
+    "name": [
+      "Ellen Johnson Sirleaf",
+      "瑟利夫"
+    ],
+    "role": [
+      "President",
+      "总统"
+    ],
+    "category": 7,
+    "country": "LR",
+    "bio": [
+      "Elected Liberia’s president in 2005, she shared the Nobel Peace Prize in 2011.",
+      "2005 年当选利比里亚总统，2011 年与他人共同获得诺贝尔和平奖。"
+    ],
+    "wiki": "Ellen_Johnson_Sirleaf"
+  },
+  {
+    "id": 43,
+    "name": [
+      "Joko Widodo",
+      "佐科·维多多"
+    ],
+    "role": [
+      "President",
+      "总统"
+    ],
+    "category": 7,
+    "country": "ID",
+    "bio": [
+      "Served as mayor of Surakarta and governor of Jakarta before becoming president from 2014 to 2024.",
+      "曾任梭罗市长、雅加达省长，2014 至 2024 年任印度尼西亚总统。"
+    ],
+    "wiki": "Joko_Widodo"
+  },
+  {
+    "id": 44,
+    "name": [
+      "Mustafa Kemal Atatürk",
+      "凯末尔"
+    ],
+    "role": [
+      "President",
+      "总统"
+    ],
+    "category": 7,
+    "country": "TR",
+    "bio": [
+      "Founded the Republic of Türkiye and became its first president in 1923.",
+      "1923 年建立土耳其共和国并出任首任总统。"
+    ],
+    "wiki": "Mustafa_Kemal_Atatürk"
+  },
+  {
+    "id": 45,
+    "name": [
+      "Golda Meir",
+      "梅厄夫人"
+    ],
+    "role": [
+      "Prime minister",
+      "总理"
+    ],
+    "category": 7,
+    "country": "IL",
+    "bio": [
+      "Served as Israel’s prime minister from 1969 to 1974, including during the 1973 Yom Kippur War.",
+      "1969 至 1974 年任以色列总理，任内经历 1973 年第四次中东战争。"
+    ],
+    "wiki": "Golda_Meir"
+  },
+  {
+    "id": 46,
+    "name": [
+      "Olof Palme",
+      "帕尔梅"
+    ],
+    "role": [
+      "Prime minister",
+      "首相"
+    ],
+    "category": 7,
+    "country": "SE",
+    "bio": [
+      "Led Sweden’s government from 1969 to 1976 and again from 1982 until 1986.",
+      "1969 至 1976 年和 1982 至 1986 年两度任瑞典首相。"
+    ],
+    "wiki": "Olof_Palme"
+  },
+  {
+    "id": 47,
+    "name": [
+      "Yoon Suk Yeol",
+      "尹锡悦"
+    ],
+    "role": [
+      "President",
+      "总统"
+    ],
+    "category": 7,
+    "country": "KR",
+    "bio": [
+      "A former prosecutor, he served as South Korea’s president from 2022 until his removal in 2025.",
+      "曾任检察官，2022 年就任韩国总统，2025 年被罢免。"
+    ],
+    "wiki": "Yoon_Suk_Yeol"
+  },
+  {
+    "id": 48,
+    "name": [
+      "Shakira",
+      "夏奇拉"
+    ],
+    "role": [
+      "Singer",
+      "歌手"
+    ],
+    "category": 4,
+    "country": "CO",
+    "bio": [
+      "Released songs in Spanish and English, including the 2010 World Cup anthem Waka Waka.",
+      "以西班牙语和英语演唱，代表作包括 2010 年世界杯主题曲《Waka Waka》。"
+    ],
+    "wiki": "Shakira"
+  },
+  {
+    "id": 49,
+    "name": [
+      "Mohamed Salah",
+      "萨拉赫"
+    ],
+    "role": [
+      "Footballer",
+      "足球运动员"
+    ],
+    "category": 3,
+    "country": "EG",
+    "bio": [
+      "Helped Liverpool win the 2019 Champions League and the 2020 Premier League title.",
+      "帮助利物浦赢得 2019 年欧冠冠军和 2020 年英超冠军。"
+    ],
+    "wiki": "Mohamed_Salah"
+  },
+  {
+    "id": 50,
+    "name": [
+      "PSY",
+      "鸟叔"
+    ],
+    "role": [
+      "Singer",
+      "歌手"
+    ],
+    "category": 4,
+    "country": "KR",
+    "bio": [
+      "His 2012 hit Gangnam Style became the first YouTube video to reach one billion views.",
+      "2012 年的《江南 Style》成为 YouTube 首个播放量突破十亿的视频。"
+    ],
+    "wiki": "Psy"
+  },
+  {
+    "id": 51,
+    "name": [
+      "Malala Yousafzai",
+      "马拉拉"
+    ],
+    "role": [
+      "Education advocate",
+      "教育倡导者"
+    ],
+    "category": 8,
+    "country": "PK",
+    "bio": [
+      "Advocates for girls’ education and became the youngest Nobel laureate in 2014.",
+      "倡导女童教育，2014 年成为最年轻的诺贝尔奖得主。"
+    ],
+    "wiki": "Malala_Yousafzai"
+  },
+  {
+    "id": 52,
+    "name": [
+      "Usain Bolt",
+      "博尔特"
+    ],
+    "role": [
+      "Sprinter",
+      "短跑运动员"
+    ],
+    "category": 3,
+    "country": "JM",
+    "bio": [
+      "Ran 100 metres in 9.58 seconds at the 2009 World Championships in Berlin.",
+      "在 2009 年柏林田径世锦赛上以 9.58 秒跑完百米。"
+    ],
+    "wiki": "Usain_Bolt"
+  },
+  {
+    "id": 53,
+    "name": [
+      "Hayao Miyazaki",
+      "宫崎骏"
+    ],
+    "role": [
+      "Film director",
+      "导演"
+    ],
+    "category": 5,
+    "country": "JP",
+    "bio": [
+      "Co-founded Studio Ghibli and directed the Academy Award-winning film Spirited Away.",
+      "吉卜力工作室联合创始人，执导奥斯卡获奖影片《千与千寻》。"
+    ],
+    "wiki": "Hayao_Miyazaki"
+  },
+  {
+    "id": 54,
+    "name": [
+      "Dua Lipa",
+      "杜阿·利帕"
+    ],
+    "role": [
+      "Singer",
+      "歌手"
+    ],
+    "category": 4,
+    "country": "GB",
+    "bio": [
+      "Won the Grammy for Best New Artist in 2019 and released Future Nostalgia in 2020.",
+      "2019 年获格莱美最佳新人奖，2020 年发行《Future Nostalgia》。"
+    ],
+    "wiki": "Dua_Lipa"
+  },
+  {
+    "id": 55,
+    "name": [
+      "Roger Federer",
+      "费德勒"
+    ],
+    "role": [
+      "Tennis player",
+      "网球运动员"
+    ],
+    "category": 3,
+    "country": "CH",
+    "bio": [
+      "Won 20 Grand Slam singles titles, including eight at Wimbledon.",
+      "赢得 20 个大满贯单打冠军，其中包括八个温网冠军。"
+    ],
+    "wiki": "Roger_Federer"
+  },
+  {
+    "id": 56,
+    "name": [
+      "Greta Thunberg",
+      "通贝里"
+    ],
+    "role": [
+      "Climate activist",
+      "气候活动人士"
+    ],
+    "category": 8,
+    "country": "SE",
+    "bio": [
+      "Began a school strike outside Sweden’s parliament in 2018 that inspired Fridays for Future.",
+      "2018 年在瑞典议会外发起罢课行动，推动“星期五为未来”运动。"
+    ],
+    "wiki": "Greta_Thunberg"
+  },
+  {
+    "id": 57,
+    "name": [
+      "Youssou N'Dour",
+      "尤苏·恩多尔"
+    ],
+    "role": [
+      "Singer",
+      "歌手"
+    ],
+    "category": 4,
+    "country": "SN",
+    "bio": [
+      "Helped bring Senegalese mbalax music to international audiences and recorded 7 Seconds with Neneh Cherry.",
+      "将塞内加尔姆巴拉克斯音乐推向世界，与妮娜·切丽合唱《7 Seconds》。"
+    ],
+    "wiki": "Youssou_N'Dour"
+  },
+  {
+    "id": 58,
+    "name": [
+      "Michelle Yeoh",
+      "杨紫琼"
+    ],
+    "role": [
+      "Actor",
+      "演员"
+    ],
+    "category": 5,
+    "country": "MY",
+    "bio": [
+      "Won the 2023 Academy Award for Best Actress for Everything Everywhere All at Once.",
+      "凭《瞬息全宇宙》获得 2023 年奥斯卡最佳女主角奖。"
+    ],
+    "wiki": "Michelle_Yeoh"
+  },
+  {
+    "id": 59,
+    "name": [
+      "Fela Kuti",
+      "费拉·库蒂"
+    ],
+    "role": [
+      "Musician",
+      "音乐家"
+    ],
+    "category": 4,
+    "country": "NG",
+    "bio": [
+      "Helped pioneer Afrobeat by combining West African rhythms with jazz and funk.",
+      "融合西非节奏、爵士乐和放克音乐，开创非洲节拍音乐。"
+    ],
+    "wiki": "Fela_Kuti"
+  }
+]
