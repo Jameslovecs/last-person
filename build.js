@@ -20,7 +20,7 @@ if (process.env.RELEASE === '1') {
   const {execFileSync}=await import('node:child_process')
   const zip=execFileSync('git',['archive','--format=zip','HEAD','--',
     '.gitignore','.openai/hosting.json','README.md','art.py','build.js','db.js',
-    'dev.js','index.html','package.json','public','people.json','credits.json','vote.test.js','worker.js'])
+    'dev.js','index.html','package.json','public','people.json','credits.json','vote.test.js','worker.js'],{maxBuffer:8*1024*1024})
   source=zip.toString('base64')
 }
 write(path,`const SOURCE="${source}", PAGE=${JSON.stringify(page)}, PHOTOS=${JSON.stringify(photos)};\n${worker}`)
