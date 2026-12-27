@@ -136,7 +136,7 @@ function render(){
  const count=i=>results.find(r=>r.person===i)?.votes||0
  let ids=archive?history.map(r=>r.person).reverse():done?active:order.filter(i=>active.includes(i)&&(!cat||cat===people[i][4])&&people[i].slice(0,4).join(' ').toLowerCase().includes(q))
  if(!archive&&mine!==null)ids.sort((a,b)=>count(b)-count(a))
- id('msg').textContent=!ids.length?(archive?t('No eliminations yet. Check back after the first vote closes.','还没有人出局，第一轮结束后再来看看。'):t('No matches. Try a different name or category.','未找到相关人物，请更换关键词或领域。')):!archive&&mine!==null?t('You voted out ','你投给了 ')+nameOf(mine)+' · '+total+t(' total votes',' 票合计'):''
+ id('msg').textContent=!ids.length?(archive?t('No eliminations yet. Check back after the first vote closes.','还没有人出局，第一轮结束后再来看看。'):t('No matches. Try a different name or category.','未找到相关人物，请更换关键词或领域。')):!archive&&mine!==null?t('Your vote to eliminate ','你投给了 ')+nameOf(mine)+' · '+total+t((total===1?' total vote':' total votes'),' 票合计'):''
  id('grid').innerHTML=ids.map(i=>{
  const h=history.find(r=>r.person===i)
  return '<button data-id="'+i+'" class="card '+(i===mine?'selected':'')+'">'+face(i)+(archive||mine!==null?'<span class="count">'+(archive?'#'+(history.indexOf(h)+1):count(i))+'</span>':'')+'<strong>'+nameOf(i)+'</strong><small>'+(archive?new Date(h.day*86400000).toISOString().slice(0,10):people[i][2+zh])+'</small></button>'
