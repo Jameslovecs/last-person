@@ -1,6 +1,6 @@
 # Last Person
 
-A daily vote to eliminate one public figure until a winner remains. English by default, with a Chinese toggle. Browse 60 living public figures from 36 countries by name, country and category. Each profile includes a short biography, a reference and a share link such as [Jennifer Doudna](https://last-person.jamesbonds520.chatgpt.site/#person-60). No external image requests or third-party analytics.
+A daily vote to eliminate one public figure until a winner remains. English by default, with a Chinese toggle. Browse 58 living public figures from 35 countries by name, country and category. Each profile includes a short biography, a reference and a share link such as [Jennifer Doudna](https://last-person.jamesbonds520.chatgpt.site/#person-60). No external image requests or third-party analytics.
 
 ## Run locally
 
@@ -19,7 +19,7 @@ Run npm run build to package the roster, artwork, portraits and credits into dis
 
 ## Rules and limitations
 
-Each UTC date accepts one ballot per anonymous browser cookie. The server derives the next round from closed days in chronological order. The highest vote count loses, with earliest first vote breaking ties. Empty days are skipped. After 59 eliminations the season ends. A new season needs a fresh database. Keep roster IDs stable throughout a season.
+Each UTC date accepts one ballot per anonymous browser cookie. The server derives the next round from closed days in chronological order. The highest vote count loses, with earliest first vote breaking ties. Empty days are skipped. After 57 eliminations the season ends. A new season needs a fresh database. Keep roster IDs stable throughout a season.
 
 The server stores a random browser ID, UTC day number and candidate index. Clearing cookies or changing browsers permits another vote. This is a casual poll without verified identity or bot protection. Add abuse controls before a high-traffic launch. Do not commit database files, credentials or environment variables.
 

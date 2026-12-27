@@ -114,25 +114,6 @@
     "livingChecked": "2026-12-27"
   },
   {
-    "id": 6,
-    "name": [
-      "Jackie Chan",
-      "成龙"
-    ],
-    "role": [
-      "Actor",
-      "演员"
-    ],
-    "category": 5,
-    "country": "CN",
-    "bio": [
-      "Brought Hong Kong action comedy to international audiences with films including Police Story and Rush Hour.",
-      "凭《警察故事》和《尖峰时刻》等作品将香港动作喜剧带向世界。"
-    ],
-    "wiki": "Jackie_Chan",
-    "livingChecked": "2026-12-27"
-  },
-  {
     "id": 62,
     "name": [
       "Max Verstappen",
@@ -510,25 +491,6 @@
       "2009 至 2017 年担任美国第 44 任总统，签署《平价医疗法案》。"
     ],
     "wiki": "Barack_Obama",
-    "livingChecked": "2026-12-27"
-  },
-  {
-    "id": 27,
-    "name": [
-      "Xi Jinping",
-      "习近平"
-    ],
-    "role": [
-      "President",
-      "国家主席"
-    ],
-    "category": 7,
-    "country": "CN",
-    "bio": [
-      "Became general secretary of the Communist Party of China in 2012 and president of China in 2013.",
-      "2012 年出任中共中央总书记，2013 年出任中国国家主席。"
-    ],
-    "wiki": "Xi_Jinping",
     "livingChecked": "2026-12-27"
   },
   {

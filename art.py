@@ -138,4 +138,4 @@ for i,row in enumerate(rows.splitlines()):
  if 'flowers' in f:
   box(19,14,6,1,k)
   for x in range(12,34,5):oval(x,6,3,3,'e0314e',k);box(x,5,2,2,'ffb831')
- if i not in [0, 1, 7, 11, 12, 14, 15, 18, 20, 21, 23]: im.save('public/%d.png'%i)
+ if i not in [0, 1, 6, 7, 11, 12, 14, 15, 18, 20, 21, 23]: im.save('public/%d.png'%i)

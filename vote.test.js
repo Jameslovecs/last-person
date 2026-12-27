@@ -35,12 +35,12 @@ test('retired profile links and ballots do not transfer to new candidates',async
 test('profiles have stable IDs, bilingual facts, portrait credits and distinct biographies', async()=>{
  const {readFileSync}=await import('node:fs')
  const credits=JSON.parse(readFileSync('credits.json'))
- assert.equal(people.length,60)
+ assert.equal(people.length,58)
  assert.equal(new Set(people.map(p=>p.wiki)).size,people.length)
- assert.equal(new Set(people.map(p=>p.country)).size,36)
- assert.equal(people.filter(p=>p.category===7).length,24)
- const retired=[0, 1, 7, 11, 12, 14, 15, 18, 20, 21, 23, 24, 33, 36, 37, 38, 39, 40, 41, 44, 45, 46, 59]
- assert.equal(new Set(people.map(p=>p.id)).size,60)
+ assert.equal(new Set(people.map(p=>p.country)).size,35)
+ assert.equal(people.filter(p=>p.category===7).length,23)
+ const retired=[0, 1, 6, 7, 11, 12, 14, 15, 18, 20, 21, 23, 24, 27, 33, 36, 37, 38, 39, 40, 41, 44, 45, 46, 59]
+ assert.equal(new Set(people.map(p=>p.id)).size,people.length)
  for(const p of people){
   const i=p.id
   assert.ok(!retired.includes(i))
@@ -54,4 +54,16 @@ test('profiles have stable IDs, bilingual facts, portrait credits and distinct b
   assert.equal(new URL(credits[i].source).hostname,'commons.wikimedia.org')
   assert.equal(readFileSync('public/'+i+'.webp').toString('ascii',8,12),'WEBP')
  }
+})
+
+test('removed candidates are absent from voting and results',async()=>{
+ const db=database()
+ for(const person of [6,27]){
+  assert.equal((await ballot(db,'voter',{person,day:1},86400000)).error,'closed')
+  await db.prepare('INSERT INTO votes VALUES(?,?,?)').bind(1,String(person),person).run()
+ }
+ const state=await ballot(db,'voter',{person:2,day:1},86400000)
+ assert.equal(state.total,1)
+ assert.deepEqual(state.results.map(r=>r.person),[2])
+ assert.deepEqual((await ballot(db,'voter',null,172800000)).history.map(h=>h.person),[2])
 })

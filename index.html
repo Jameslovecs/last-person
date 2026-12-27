@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Last Person — Daily vote</title>
-<meta name="description" content="Discover 60 living public figures from 36 countries. Vote one out each day until just one remains.">
+<meta name="description" content="Discover 58 living public figures from 35 countries. Vote one out each day until just one remains.">
 <link rel="icon" href="@2.png">
 <style>
 *{box-sizing:border-box}
@@ -107,7 +107,7 @@ dialog button{padding:12px 14px}
 </main><dialog></dialog>
 <script>
 const roster=/*ROSTER*/, people=Object.fromEntries(roster.map(p=>[p.id,p])), credits=/*CREDITS*/
-const featured=[71,3,27,2,32,60,29,51,28,48,25,6,35,49,31,8,72,26,34,47,4,76,53,58]
+const featured=[71,3,2,32,60,29,51,28,48,25,35,49,31,8,72,26,34,47,4,76,53,58]
 const $=s=>document.querySelector(s),id=s=>$('#'+s),dlg=$('dialog')
 let zh=+(localStorage.lang==='zh'),state,archive=false,order=featured.concat(roster.map(p=>p.id).filter(i=>!featured.includes(i))),offset=0,busy=false
 const t=(en,cn)=>zh?cn:en,nameOf=i=>people[i].name[zh]
@@ -126,7 +126,7 @@ function labels(){
  id('rules').textContent=t('How to play','玩法')
  id('language').innerHTML=icon('<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>')+t(' 中文',' EN')
  id('share').innerHTML=icon('<circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M9 11l6-5M9 13l6 5"/>')+t('Share','分享')
- id('tag').textContent=t('60 living public figures from 36 countries. Vote one out each day.','来自 36 个国家的 60 位在世公众人物，每天投票淘汰一人。')
+ id('tag').textContent=t('58 living public figures from 35 countries. Vote one out each day.','来自 35 个国家的 58 位在世公众人物，每天投票淘汰一人。')
  id('query').setAttribute('aria-label',t('Search by name or country','搜索人物或国家'))
  id('query').placeholder=t('Name or country…','姓名或国家…')
  id('shuffle').title=t('Shuffle','打乱顺序')
@@ -139,7 +139,7 @@ function labels(){
  cat.innerHTML=t(['All categories','Science','Tech','Sports','Music','Film','Art','Politics','Activism'],['全部领域','科学','科技','体育','音乐','电影','艺术','政治','社会行动']).map((c,i)=>!i||roster.some(p=>p.category===i)?'<option value="'+i+'">'+c+'</option>':'').join('')
  cat.value=old||0
  cat.setAttribute('aria-label',t('Category','领域'))
- $('footer').textContent=t('Voting closes daily at 00:00 UTC','每天北京时间 08:00 结算')
+ $('footer').textContent=t('Voting closes daily at 00:00 UTC','每天协调世界时 00:00 结算')
  if(state)render()
 }
 function render(){
@@ -240,7 +240,7 @@ function tick(){
  id('clock').textContent=state.active.length===1?t('Final','已结束'):new Date(Math.max(0,left)*1000).toISOString().slice(11,19)
  if(left<=0&&!busy)load()
 }
-id('rules').onclick=()=>modal(t('How to play','玩法说明'),t('Pick one person to vote out each day. Confirm to see the live tally. Each browser gets one vote.<br><br>At midnight UTC, the person with the most votes leaves. Ties go to whoever received a vote first. Days without votes are skipped.<br><br>The last person left wins.<br><br>Country labels show one association per person. Roles include past offices. This is an informal game, not a representative poll.','每天选一人淘汰，确认后查看实时票数。每个浏览器每天一票。<br><br>北京时间早上 8 点结算，最高票者出局。同票时先收到第一票的人出局。无人投票则跳过。<br><br>最后留下的人获胜。<br><br>每人仅展示一个关联国家，职务包括曾任职务。游戏结果不代表民意调查。'))
+id('rules').onclick=()=>modal(t('How to play','玩法说明'),t('Pick one person to vote out each day. Confirm to see the live tally. Each browser gets one vote.<br><br>At midnight UTC, the person with the most votes leaves. Ties go to whoever received a vote first. Days without votes are skipped.<br><br>The last person left wins.<br><br>Country labels show one association per person. Roles include past offices. This is an informal game, not a representative poll.','每天选一人淘汰，确认后查看实时票数。每个浏览器每天一票。<br><br>每天协调世界时 00:00结算，最高票者出局。同票时先收到第一票的人出局。无人投票则跳过。<br><br>最后留下的人获胜。<br><br>每人仅展示一个关联国家，职务包括曾任职务。游戏结果不代表民意调查。'))
 id('language').onclick=()=>{zh=1-zh;localStorage.lang=t('en','zh');labels()}
 id('share').onclick=async()=>{try{await navigator.clipboard.writeText(location.origin);id('share').textContent=t('Copied!','已复制');setTimeout(labels,1600)}catch{modal(t('Share this link','分享链接'),location.origin)}}
 id('play').onclick=id('home').onclick=()=>{archive=false;id('query').value='';id('category').value=0;id('country').value='';if(state)render();load()}
