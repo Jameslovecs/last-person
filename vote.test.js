@@ -20,6 +20,29 @@ test('one vote, shared totals, tie, rollover and winner',async()=>{
  assert.deepEqual((await vote('b',people.length+1)).active,[people.at(-1).id])
  assert.equal((await vote('b',people.length+1,people.at(-1).id)).error,'closed')
 })
+test('a stale ballot at UTC midnight does not consume the new day’s vote',async()=>{
+ const db=database()
+ const midnight=Date.UTC(2026,0,1)
+ const day=midnight/86400000
+ const [out,late,fresh]=people.map(p=>p.id)
+ const before=await ballot(db,'voter',{day:day-1,person:out},midnight-1)
+ assert.equal(before.mine,out)
+
+ // The late choice is still eligible, but its ballot belongs to yesterday.
+ const stale=await ballot(db,'voter',{day:day-1,person:late},midnight)
+ assert.equal(stale.error,'closed')
+ const next=await ballot(db,'voter',null,midnight)
+ assert.equal(next.mine,null)
+ assert.equal(next.total,0)
+ assert.deepEqual(next.history.map(r=>r.person),[out])
+ assert.ok(next.active.includes(late))
+
+ const accepted=await ballot(db,'voter',{day,person:fresh},midnight+1)
+ assert.equal(accepted.mine,fresh)
+ assert.equal(accepted.total,1)
+ assert.equal(accepted.results[0].person,fresh)
+})
+
 test('retired profile links and ballots do not transfer to new candidates',async()=>{
  const db=database()
  await ballot(db,'existing',{person:2,day:0},0)
