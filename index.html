@@ -134,7 +134,7 @@ const regions=['en','zh-CN'].map(lang=>new Intl.DisplayNames([lang],{type:'regio
 const region=(code,lang=zh)=>regions[lang].of(code)
 const flag=code=>String.fromCodePoint(...Array.from(code,c=>127397+c.charCodeAt(0)))
 const countryLabel=i=>'<span class="origin"><b aria-hidden="true">'+flag(people[i].country)+'</b>'+region(people[i].country)+'</span>'
-const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ')
 const searchText=Object.fromEntries(roster.map(p=>[p.id,normalize([...p.name,...p.role,p.country,region(p.country,0),region(p.country,1),p.wiki.replaceAll('_',' '),p.id===4?'USA 美国':p.country==='US'?'USA':p.country==='GB'?'UK':''].join(' '))]))
 const icon=d=>'<svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">'+d+'</svg>'
 function labels(){
