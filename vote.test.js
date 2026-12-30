@@ -94,6 +94,32 @@ test('removed candidates are absent from voting and results',async()=>{
  assert.deepEqual((await ballot(db,'voter',null,172800000)).history.map(h=>h.person),[2])
 })
 
+test('API rejects missing or malformed voting cookies without changing totals',async t=>{
+ t.mock.method(Date,'now',()=>Date.UTC(2026,0,1))
+ const {default:app}=await import('./worker.js')
+ const DB=database()
+ const url='https://test.local/api'
+ const first=await app.fetch(new Request(url),{DB})
+ const {day}=await first.json()
+ const cookie=first.headers.get('set-cookie').split(';')[0]
+ const cast=headers=>app.fetch(new Request(url,{
+  method:'POST',headers:{'content-type':'application/json',...headers},
+  body:JSON.stringify({day,person:13})
+ }),{DB})
+ for(const headers of [{},{cookie:'lp=invalid'},{cookie:'other_'+cookie}]){
+  const rejected=await cast(headers)
+  assert.equal(rejected.status,403)
+  assert.deepEqual(await rejected.json(),{error:'cookies'})
+ }
+ const state=await app.fetch(new Request(url,{headers:{cookie}}),{DB})
+ assert.equal((await state.json()).total,0)
+ const accepted=await cast({cookie:'lang=en; '+cookie})
+ assert.equal(accepted.status,200)
+ const result=await accepted.json()
+ assert.equal(result.mine,13)
+ assert.equal(result.total,1)
+})
+
 test('API exposes aggregate results on return even without the original cookie',async()=>{
  const {default:app}=await import('./worker.js')
  const DB=database()
