@@ -104,7 +104,7 @@ dialog button{padding:12px 14px}
 <button id="shuffle" class="square"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2 5h4c5 0 7 14 12 14h4m-4-4 4 4-4 4M2 19h4q2 0 4-4m4-6q2-4 4-4h4m-4-4 4 4-4 4"/></svg></button>
 </div></div>
 <div id="msg" role="status"></div><div id="grid"></div><footer></footer>
-</main><dialog></dialog>
+</main><dialog aria-labelledby="dialog-title"></dialog>
 <script>
 const roster=/*ROSTER*/, people=Object.fromEntries(roster.map(p=>[p.id,p])), credits=/*CREDITS*/
 const featured=[71,3,2,32,60,29,51,28,48,25,35,49,31,8,72,26,34,47,4,76,53,58]
@@ -180,7 +180,7 @@ function render(){
  tick()
 }
 function modal(title,info,i,confirm){
- dlg.innerHTML=(i!=null?face(i):'')+'<h2>'+title+'</h2><p>'+info+'</p><button id="close">'+(confirm?t('Cancel','取消'):t('Close','关闭'))+'</button>'+(confirm?'<button class="primary">'+t('Vote out','确认投票')+'</button>':'')
+ dlg.innerHTML=(i!=null?face(i):'')+'<h2 id="dialog-title">'+title+'</h2><p>'+info+'</p><button id="close">'+(confirm?t('Cancel','取消'):t('Close','关闭'))+'</button>'+(confirm?'<button class="primary">'+t('Vote out','确认投票')+'</button>':'')
  id('close').onclick=()=>dlg.close()
  if(confirm)$('.primary').onclick=confirm
  if(i!=null){
