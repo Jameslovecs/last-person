@@ -20,6 +20,29 @@ test('one vote, shared totals, tie, rollover and winner',async()=>{
  assert.deepEqual((await vote('b',people.length+1)).active,[people.at(-1).id])
  assert.equal((await vote('b',people.length+1,people.at(-1).id)).error,'closed')
 })
+test('empty days skip elimination and votes stay in their own round',async()=>{
+ const db=database()
+ const [first,leader,next]=people.map(p=>p.id)
+ const vote=(voter,day,person)=>ballot(db,voter,{day,person},day*86400000)
+ await vote('a',1,first)
+ await vote('b',1,leader)
+ await vote('c',1,leader)
+
+ // Days 2 and 3 have no ballots. Only the day 1 leader should be out.
+ const resumed=await ballot(db,'a',null,4*86400000)
+ assert.deepEqual(resumed.history.map(r=>[r.day,r.person,r.votes]),[[1,leader,2]])
+ assert.deepEqual(resumed.active,people.map(p=>p.id).filter(id=>id!==leader))
+ assert.equal(resumed.total,0)
+ assert.equal(resumed.mine,null)
+
+ // A fresh tie goes to the first vote of day 4, regardless of day 1 votes.
+ await vote('a',4,next)
+ await vote('b',4,first)
+ const closed=await ballot(db,'a',null,5*86400000)
+ assert.deepEqual(closed.history.map(r=>[r.day,r.person,r.votes]),[[1,leader,2],[4,next,1]])
+ assert.ok(closed.active.includes(first))
+})
+
 test('a stale ballot at UTC midnight does not consume the new day’s vote',async()=>{
  const db=database()
  const midnight=Date.UTC(2026,0,1)
